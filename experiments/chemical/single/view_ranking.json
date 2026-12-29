@@ -1,0 +1,34 @@
+[
+  {
+    "model": "GraphMVP_finetuned",
+    "validation_macro_ap": 0.48320933302331076
+  },
+  {
+    "model": "GCN",
+    "validation_macro_ap": 0.4753789513246194
+  },
+  {
+    "model": "GIN",
+    "validation_macro_ap": 0.47232237268637056
+  },
+  {
+    "model": "ECFP4",
+    "validation_macro_ap": 0.47091075713640307
+  },
+  {
+    "model": "ChemBERTa_finetuned",
+    "validation_macro_ap": 0.4680093888390617
+  },
+  {
+    "model": "GraphSAGE",
+    "validation_macro_ap": 0.44673224941767886
+  },
+  {
+    "model": "GAT",
+    "validation_macro_ap": 0.39713496068552145
+  },
+  {
+    "model": "Chemprop",
+    "validation_macro_ap": 0.3884417922910342
+  }
+]

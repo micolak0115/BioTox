@@ -1,0 +1,4 @@
+model	head_parameters	selected_candidate_fit_seconds	tuning_fit_seconds	stage_seconds	validation_head_inference_seconds	inference_n	inference_scope
+Bio_L1	11748	0.4416215699166059	2.58902296051383	2.6623004963621497	0.0010666493326425	302	head including prediction construction; cached frozen features/offset
+Bio_L2	11748	1.3805473633110523	14.884577231481671	14.959011754021049	0.000999130308628	302	head including prediction construction; cached frozen features/offset
+Bio_MLP	317180	3.855792865157128	8.342194431461394	8.430014212615788	0.0072498759254813	302	head including prediction construction; cached frozen features/offset

@@ -1,0 +1,76 @@
+{
+  "selection_record": "experiments/fusion/single/selection_lock.json",
+  "selected": {
+    "Bio_L1": {
+      "config": {
+        "family": "LASSO",
+        "C": 0.1
+      },
+      "validation_AP": 0.27083548122580897,
+      "epochs": null,
+      "shuffle_fit_seconds": 0.4178130468353629
+    },
+    "Bio_L2": {
+      "config": {
+        "family": "Ridge",
+        "C": 0.001
+      },
+      "validation_AP": 0.318560115607214,
+      "epochs": null,
+      "shuffle_fit_seconds": 1.4030404845252633
+    },
+    "Bio_MLP": {
+      "config": {
+        "family": "MLP",
+        "width": 64
+      },
+      "validation_AP": 0.27853201222900065,
+      "epochs": [
+        65,
+        150,
+        100,
+        90,
+        90
+      ],
+      "shuffle_fit_seconds": 2.7961331456899643
+    },
+    "Main_Late_L1": {
+      "chem_weight": 0.75,
+      "validation_AP": 0.5723224741230463,
+      "bio_model": "Bio_L1",
+      "chemical_model": "Ensemble_top5"
+    },
+    "Main_Late_L2": {
+      "chem_weight": 0.75,
+      "validation_AP": 0.5734543803110441,
+      "bio_model": "Bio_L2",
+      "chemical_model": "Ensemble_top5"
+    },
+    "Main_Late_MLP": {
+      "chem_weight": 0.75,
+      "validation_AP": 0.565621707043598,
+      "bio_model": "Bio_MLP",
+      "chemical_model": "Ensemble_top5"
+    },
+    "Full_Late_L1": {
+      "chem_weight": 0.75,
+      "validation_AP": 0.5632043599332065,
+      "bio_model": "Bio_L1",
+      "chemical_model": "Ensemble_top8"
+    },
+    "Full_Late_L2": {
+      "chem_weight": 0.75,
+      "validation_AP": 0.565088992220775,
+      "bio_model": "Bio_L2",
+      "chemical_model": "Ensemble_top8"
+    },
+    "Full_Late_MLP": {
+      "chem_weight": 0.75,
+      "validation_AP": 0.5598511713842894,
+      "bio_model": "Bio_MLP",
+      "chemical_model": "Ensemble_top8"
+    },
+    "Main_Late_winner": "Main_Late_L2",
+    "Full_Late_winner": "Full_Late_L2"
+  }
+}

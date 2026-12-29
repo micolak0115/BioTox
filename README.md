@@ -1,140 +1,88 @@
-# BioTox publication reproducibility bundle
+# BioTox
 
-This directory contains the public-facing code, frozen inputs, generated
-publication assets, and manuscript source for the BioTox study. The manuscript
-is `manuscript/BioTox_BiB_Submission_20260921.tex`.
+**Quantifying the Biological Complementarity of Perturbation Transcriptomics to Molecular Structure in Tox21 Bioactivity Prediction**
 
-## Directory structure
+[Compound splits and predictions](#compound-assignments-and-predictions) · [Model definitions](#manuscript-models) · [Reproduction guide](docs/REPRODUCE.md) · [Data sources and reuse](docs/SOURCES.md)
 
-```text
-publication/
-├── README.md                         # This guide
-├── manuscript/                       # Submission LaTeX and bibliography
-├── environment/                      # Reproducible Conda specifications
-├── data/                             # Small inputs, hashes, and generated outputs
-├── pipeline/                         # Config-driven Stage-1/Stage-2 workflows
-│   ├── molecular_prediction_and_ensemble.py
-│   ├── transcriptomic_residual_learning.py
-│   ├── stage1/                       # Molecular-model modules
-│   ├── stage2/                       # Transcriptomic residual-model modules
-│   └── configs/                      # JSON run configurations
-├── figures/                          # Figure assets, source data, generators
-├── tables/                           # Table assets, source data, generators
-└── analyses/                         # Audits and post-hoc analyses
-```
+BioTox evaluates whether LINCS perturbation profiles improve molecular predictions across 12 Tox21 assays. This repository contains the submitted manuscript’s **Top-5 molecular ensemble**, the early, residual and late fusion experiments, and their compound-level splits and predictions. The primary comparison uses MCF7 profiles at 24 h and 9–11 µM.
 
-## Reconstruct the split LINCS data archive
+## Reproduce the main results
 
-The aggregate LINCS input is stored as six Git LFS parts under `data/lincs/`
-because the complete file is too large to distribute as one repository file.
-From the repository root, download the LFS objects and concatenate the parts in
-their filename order:
+Extract the CPU archive or use a repository checkout. To avoid downloading neural weights when cloning, set GIT_LFS_SKIP_SMUDGE=1 for the clone command. Run from the repository root on Linux x86-64 with Python 3.9 (tested with 3.9.25). The CPU workflow uses local data and saved model outputs. It requires no GPU, neural checkpoint download or external data service.
 
 ```bash
-git lfs pull --include='data/lincs/*.tar.gz.part_*'
-
-archive='data/lincs/lincs_merge_chemical_filter_select_align_aggregate.h5ad.tar.gz'
-test ! -e "$archive" || {
-  echo "Refusing to overwrite existing archive: $archive" >&2
-  exit 1
-}
-cat "${archive}".part_* > "${archive}.tmp"
-gzip -t "${archive}.tmp"
-mv "${archive}.tmp" "$archive"
-tar -xzf "$archive" -C data/lincs/
+python3.9 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r environment/requirements.txt
+python -m pip check
+python scripts/verify_files.py --skip-lfs
+python pipeline/test.py
+python pipeline/run.py --config pipeline/configs/replay_primary_results.json
 ```
 
-The wildcard expands lexically from `part_aa` through `part_af`; all six parts
-must be present. The extraction creates
-`data/lincs/lincs_merge_chemical_filter_select_align_aggregate.h5ad`, which is
-the path used by both pipeline configs. Verify the extracted file before
-running either pipeline:
+The test checks scaffold separation, labels, publication tables, screening and five-fold predictions. The [main pipeline](pipeline/run.py) rebuilds the ensemble and late fusion from component scores, checks the paired predictions against the archive and computes average precision (AP) for each assay. It uses the saved early and residual predictions.
+
+Open `work/replay_primary_results/metrics.csv`. The test-set mean AP across 12 assays should be **0.510036** for `Ensemble_top5` and **0.542795** for `Main_Late_L2`. The same directory contains assay scores (`assays.csv`), paired scores (`predictions.csv.gz`), paired scaffold-bootstrap intervals for differences from Top-5 (`bootstrap.csv`) and the run configuration (`config.json`).
+
+## Compound assignments and predictions
+
+| Analysis | Compound assignments | Predictions |
+|---|---|---|
+| Molecular training and evaluation | [6,538 train, 302 validation, 302 test](data/chem/single/compound_assignments.csv) | [Molecular views on the shared cohort](experiments/chemical/single/predictions.npz) |
+| Primary comparison | [906 train, 302 validation, 302 test](data/shared/single/compound_metadata.csv) | [All models and controls](predictions/shared.csv.gz) |
+| Retrospective five-fold analysis | [Held-out fold and roles](data/shared/oof/compound_assignments.csv) | [14,813 labeled out-of-fold pairs](predictions/oof.csv.gz) |
+| Matched cell contexts | [694 shared compounds](data/shared/single/matched_contexts.csv) | [Matched out-of-fold pairs](experiments/context/matched_oof_predictions.csv) |
+
+The 906 paired training compounds are part of the molecular training set. All primary models use the same validation and test compounds. Join predictions to assignments by `inchikey` (the InChIKey connectivity block). Each prediction row identifies an assay by `task`. Blank `y` values are missing labels and are excluded from scoring. Use `partition=test` for the primary comparison and `fold` for the separate out-of-fold analysis.
+
+## Manuscript models
+
+- **Molecular** (`Ensemble_top5`) averages probabilities from GraphMVP fine-tuned, GCN, GIN, ECFP4 and ChemBERTa fine-tuned with equal weights.
+- **Early** (`Main_Early_L1`) fits L1 logistic regression to the concatenated GraphMVP, GCN and GIN features (900 dimensions) and 978 gene features.
+- **Residual** (`Main_Residual_MLP`) adds a transcriptomic correction to the fixed Top-5 logit and averages probabilities over five seeds.
+- **Late** (`Main_Late_L2`) combines 75% Top-5 probability and 25% transcriptomic L2 probability (`Bio_L2`).
+
+The [molecular ranking](experiments/chemical/single/view_ranking.json), [selection record](experiments/chemical/single/selection.json) and [fusion settings](experiments/fusion/single/selection_lock.json) document validation-based choices. Archive columns beginning with `Full_` refer to the separate eight-model sensitivity analysis.
+
+## Refit with a JSON configuration
+
+These commands fit the transcriptomic and early logistic models from centered profiles and recompute late fusion with frozen molecular models. The matched runs compare MCF7 at 24 h and HepG2 at 6 h using the same inclusive 9–11 µM dose window as the primary analysis. The matched cohort contains 694 compounds. Cell line and duration change together.
 
 ```bash
-(cd data && grep \
-  ' lincs/lincs_merge_chemical_filter_select_align_aggregate.h5ad$' \
-  SHA256SUMS | sha256sum --check -)
+python pipeline/run.py --config pipeline/configs/primary_mcf7_24h_9-11um.json
+python pipeline/run.py --config pipeline/configs/matched_mcf7_24h_9-11um.json
+python pipeline/run.py --config pipeline/configs/matched_hepg2_6h_9-11um.json
+python pipeline/test.py --refit
 ```
 
-If the merged archive already exists, retain it or move it elsewhere before
-running the reconstruction commands; the example intentionally refuses to
-overwrite it. See [`data/README.md`](data/README.md) for the data layout.
+Copy [primary_mcf7_24h_9-11um.json](pipeline/configs/primary_mcf7_24h_9-11um.json) to `work/custom.json`, edit it and run `python pipeline/run.py --config work/custom.json`. Paths in `inputs`, `models` and `output` are relative to the repository root. Choose a distinct output directory under `work/` for each run to preserve earlier results.
 
-## Recreate the environments
+- `context` selects the available cell and time, inclusive dose bounds in µM within 9–11, and whether to restrict to shared compounds. HepG2 requires `matched: true`.
+- `ensemble` sets the molecular members for averaging. `models.embeddings` separately selects early fusion inputs.
+- `linear` sets regularization, solver tolerance, iteration limit and seed. `molecular_weight` controls late fusion.
+- For optional residual refitting, install `python -m pip install torch==2.2.2` and set `residual_mlp.enabled` to `true`. Each seed has a corresponding epoch count.
 
-From this directory:
+## Interpreting the comparisons
 
-```bash
-conda env create -f environment/BioTox_environment.yml
-conda env create -f environment/BioTox_chemprop_environment.yml
-```
+[Figure 3](figures/Figure_03/Figure_03.pdf) compares each validation winner with its own shuffled control using the same head. Each signed difference is relative to the Top-5 ensemble. [Table S9](tables/Table_S09/Table_S09.pdf) additionally ranks shuffled heads within each strategy. The best shuffled head can differ from the paired control.
 
-The environments are `BioTox` and `BioTox_chemprop`. The Chemprop candidate
-uses the separate environment because its Python/PyTorch stack is incompatible
-with the main publication environment.
+[Figure 4](figures/Figure_04/Figure_04.pdf) uses ranks within each held-out fold and assay. At 10% depth, each model selects 1,507 compound–assay pairs. A compound can appear in several assays. These rank-based events differ from classification changes at a validation threshold.
 
-## Run the Stage 1 and Stage 2 pipeline
+## Further reproduction
 
-The default configurations write to `data/generated/` and refuse to overwrite
-enabled-stage output directories. Validate first, preview with `--dry-run`,
-then run:
+Each numbered [figure](figures/Figure_01) and [table](tables/Table_S01) includes `source_data/`, `script/` and PDF, PNG, EPS and TIFF files. [Browse Tables S1–S9](tables/TablesOnly.pdf).
 
-```bash
-conda run -n BioTox python pipeline/molecular_prediction_and_ensemble.py \
-  --config pipeline/configs/molecular_prediction_and_ensemble.json validate
-conda run -n BioTox python pipeline/molecular_prediction_and_ensemble.py \
-  --config pipeline/configs/molecular_prediction_and_ensemble.json run --dry-run
-conda run -n BioTox python pipeline/molecular_prediction_and_ensemble.py \
-  --config pipeline/configs/molecular_prediction_and_ensemble.json run
-```
+- [Table S1](tables/Table_S01/Table_S01.pdf) scores assay correspondence with each LINCS context on a five-point scale.
+- [Figure S1](figures/Figure_S01/Figure_S01.pdf) shows the LINCS batch diagnostic before and after ComBat. [Figure S2](figures/Figure_S02/Figure_S02.pdf) shows unimodal validation scores.
+- [Figure S3](figures/Figure_S03/Figure_S03.pdf) compares fusion validation scores. [Figure S4](figures/Figure_S04/Figure_S04.pdf) compares matched MCF7 and HepG2 test performance.
+- [Figure S5](figures/Figure_S05/Figure_S05.pdf) shows early enrichment across screening depths. [Figure 5](figures/Figure_05/Figure_05.pdf) and [Figure S6](figures/Figure_S06/Figure_S06.pdf) cover gene contributions for all 12 assays.
+- [Table S7](tables/Table_S07/Table_S07.pdf) and [Table S8](tables/Table_S08/Table_S08.pdf) list transcriptome-only and fusion settings, respectively.
+- [Table S9](tables/Table_S09/Table_S09.pdf) compares validation and test macro-AUPRC for 36 fusion configurations across the primary cohort, its shuffled control and both matched contexts. The primary analysis selected Late L2 by validation performance.
 
-Stage 1 builds the matched cohort, fits molecular candidates, selects the
-endpoint-specific top-four ensemble, and deploys the frozen molecular offset.
-Stage 2 then consumes those completed Stage-1 outputs:
+Run `python scripts/verify_files.py --skip-lfs` to check the [file hashes](SHA256SUMS) without neural weights. For full training, checkpoint verification and regeneration of [figures](figures) and [tables](tables), follow the [reproduction guide](docs/REPRODUCE.md). See the [study design](docs/DESIGN.md) for split selection and limitations and [sources and terms](docs/SOURCES.md) for data and model reuse.
 
-```bash
-conda run -n BioTox python pipeline/transcriptomic_residual_learning.py \
-  --config pipeline/configs/transcriptomic_residual_learning.json validate
-conda run -n BioTox python pipeline/transcriptomic_residual_learning.py \
-  --config pipeline/configs/transcriptomic_residual_learning.json run --dry-run
-conda run -n BioTox python pipeline/transcriptomic_residual_learning.py \
-  --config pipeline/configs/transcriptomic_residual_learning.json run
-```
+## Release files
 
-Stage 2 performs transcriptomic feature construction, primary and paired-
-timepoint repeated CV, and calibration-sensitivity analysis. These two
-launchers are the only workflows in this release that fit publication models.
-All current imports and runtime paths use `stage1` and `stage2`; narrow legacy
-`chem`/`bio` aliases exist only to load archived pickle/joblib artifacts.
+The CPU archive contains the files needed for the quick start and linear refits. Neural checkpoints are omitted. To build the archive from a checkout, run `python scripts/package_cpu.py`. The script verifies the manifest and writes `work/BioTox-CPU.zip`. The manuscript, local backups and generated outputs are excluded.
 
-## Regenerate figures and tables
-
-Figures use checked-in figure source data. Table generators consume completed
-raw/intermediate/final result files and do not rerun the analysis pipeline.
-
-```bash
-conda run -n BioTox python figures/regenerate_corrected_figures.py
-conda run -n BioTox python figures/regenerate_corrected_figures.py \
-  --figures Figure2,Figure3
-conda run -n BioTox python tables/regenerate_corrected_tables.py
-conda run -n BioTox python tables/regenerate_corrected_tables.py \
-  --tables TableS8,TableS9
-```
-
-Each table-local generator reads completed source/result files; it does not
-rerun Stage 1 or Stage 2. Wrapper outputs are written to the corresponding
-`tables/Table*/generation/` directory. Table 1 is literal manuscript LaTeX
-and has no generator.
-
-## Verification
-
-```bash
-conda run -n BioTox python -m compileall -q pipeline analyses figures tables
-conda run -n BioTox python -m unittest discover \
-  -s pipeline/stage2 -p 'test_*.py' -v
-conda run -n BioTox python analyses/shared_01_check_analysis_integrity.py
-```
-
-Figure and table captions are taken from the manuscript source. Asset-level
-provenance is stored beside the outputs in `figures/*/provenance.json`,
-`tables/provenance.json`, and `tables/table_generators.json`.
+Please cite the study using the [citation metadata](CITATION.cff). Check [third-party terms](docs/SOURCES.md) before redistribution.

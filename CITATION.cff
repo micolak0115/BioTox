@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the BioTox study when using these analysis materials."
+title: "BioTox: Quantifying the Biological Complementarity of Perturbation Transcriptomics to Molecular Structure in Tox21 Bioactivity Prediction"
+authors:
+  - family-names: An
+    given-names: Kyungwhan
+    orcid: "https://orcid.org/0000-0001-9595-5130"
+  - family-names: Gym
+    given-names: Ho
+  - family-names: Lee
+    given-names: Eunho
+  - family-names: Choi
+    given-names: Seong Gyu
+  - family-names: Ha
+    given-names: Sukyeon
+  - family-names: Kim
+    given-names: Suyeon
+  - family-names: Yu
+    given-names: Hwanjo
+keywords:
+  - Tox21
+  - LINCS L1000
+  - perturbation transcriptomics
+  - bioactivity prediction

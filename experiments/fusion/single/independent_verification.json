@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "reloaded_models": 36,
+  "maximum_prediction_error": 0.0,
+  "all_test_endpoint_AP_recomputed": true,
+  "shuffle_mapping_reproduced": true,
+  "MLP_null_epochs_match": true,
+  "late_mixture_reproduced": true,
+  "all_candidate_selection_scores_verified": true,
+  "input_model_prediction_hashes_unchanged": true
+}

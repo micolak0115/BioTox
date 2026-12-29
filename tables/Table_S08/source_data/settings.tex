@@ -1,0 +1,42 @@
+\def\BioToxSettingsRows{%
+\textbf{Shared} & Transcriptomic input & 978 landmark genes \\
+ & Candidate \(C\) & \(\{10^{-4},10^{-3},10^{-2},10^{-1},1\}\) \\
+\cmidrule(l){2-3}
+ & Candidate MLP widths & \(\{32,64\}\) \\
+ & MLP seeds & 11, 22, 33, 44, 55 \\
+\midrule
+\textbf{Early} & Molecular features & Top-3 models \\
+ & Molecular dimension & 900 \\
+ & Integration & Feature concatenation \\
+ & Input dimension & 1,878 \\
+ & Selected L1 \(C\) & 0.1 \\
+ & Selected L2 \(C\) & 0.0001 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 64 \\
+ & MLP checkpoint epochs & 150, 140, 115, 180, 95 \\
+ & Validation winner & L1 \\
+\midrule
+\textbf{Residual} & Molecular ensemble & Top-5 \\
+ & Offset & Fixed molecular logit \\
+ & Integration & Additive logit correction \\
+ & Linear solver & L-BFGS-B \\
+ & Selected L1 \(C\) & 0.1 \\
+ & Selected L2 \(C\) & 0.001 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 32 \\
+ & MLP checkpoint epochs & 50, 75, 55, 35, 45 \\
+ & Validation winner & MLP \\
+\midrule
+\textbf{Late} & Molecular ensemble & Top-5 \\
+ & Integration & Weighted probability mean \\
+ & Molecular weight grid & \(\{0,0.25,0.50,0.75,1\}\) \\
+ & Weight sharing & Across all 12 assays \\
+ & Molecular weight & 0.75 \\
+ & Transcriptomic weight & 0.25 \\
+ & Selected L1 \(C\) & 0.1 \\
+ & Selected L2 \(C\) & 0.001 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 64 \\
+ & MLP checkpoint epochs & 65, 150, 100, 90, 90 \\
+ & Validation winner & L2 \\
+}

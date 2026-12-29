@@ -1,0 +1,107 @@
+{
+  "representation": "ordinary clean-input AE",
+  "architecture": [
+    978,
+    256,
+    123,
+    256,
+    978
+  ],
+  "latent_activation": "linear",
+  "AE_loss": "MSE(clean_x_hat, clean_x)",
+  "AE_seed": 11,
+  "AE_best_epoch": 125,
+  "AE_best_validation_MSE": 0.7979714274406433,
+  "AE_optimizer": "Adam lr=0.001 weight_decay=0",
+  "AE_parameter_count": 565325,
+  "gene_scaler_fit_n": 906,
+  "latent_scaler_fit_n": 906,
+  "encoder_frozen_for_classification": true,
+  "OOF": false,
+  "head_loss": "unweighted BCE / penalized logistic likelihood",
+  "choices": {
+    "L1": {
+      "C": 0.1,
+      "validation_macro_ap": 0.26238207499167626
+    },
+    "L2": {
+      "C": 0.01,
+      "validation_macro_ap": 0.3037038652886488
+    },
+    "MLP": {
+      "width": 64,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "validation_macro_ap": 0.26314783865481955
+    }
+  },
+  "trials": [
+    {
+      "head": "L1",
+      "C": 0.0001,
+      "validation_macro_ap": 0.08356576907032458
+    },
+    {
+      "head": "L1",
+      "C": 0.001,
+      "validation_macro_ap": 0.08356576907032458
+    },
+    {
+      "head": "L1",
+      "C": 0.01,
+      "validation_macro_ap": 0.08356576907032458
+    },
+    {
+      "head": "L1",
+      "C": 0.1,
+      "validation_macro_ap": 0.26238207499167626
+    },
+    {
+      "head": "L1",
+      "C": 1.0,
+      "validation_macro_ap": 0.23068776160966456
+    },
+    {
+      "head": "L2",
+      "C": 0.0001,
+      "validation_macro_ap": 0.2908004554604274
+    },
+    {
+      "head": "L2",
+      "C": 0.001,
+      "validation_macro_ap": 0.30247534734293774
+    },
+    {
+      "head": "L2",
+      "C": 0.01,
+      "validation_macro_ap": 0.3037038652886488
+    },
+    {
+      "head": "L2",
+      "C": 0.1,
+      "validation_macro_ap": 0.26156093214187903
+    },
+    {
+      "head": "L2",
+      "C": 1.0,
+      "validation_macro_ap": 0.22292487489503862
+    },
+    {
+      "head": "MLP",
+      "width": 32,
+      "validation_macro_ap": 0.2592463424531171
+    },
+    {
+      "head": "MLP",
+      "width": 64,
+      "validation_macro_ap": 0.26314783865481955
+    }
+  ],
+  "test_labels_used_for_selection": false,
+  "limitation": "Single AE seed, fixed latent size123 and width256: exploratory sensitivity, not an exhaustive representation search."
+}

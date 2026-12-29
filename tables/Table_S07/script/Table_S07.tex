@@ -1,0 +1,20 @@
+\begin{table}[p]
+\centering
+\captionsetup{width=\linewidth,font=small,justification=raggedright,singlelinecheck=false}
+\caption{\textbf{Transcriptome-only model settings for the primary MCF7 cohort.}
+For each input, selected values give the inverse regularization strength \(C\) for L1 and L2 logistic regression and the number of hidden units for the multilayer perceptron (MLP) with the highest validation macro-AUPRC within each classifier family. Braces indicate candidate values.}
+\label{tab:settings7}
+\fontsize{10}{11.7}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\arrayrulewidth}{0.6pt}
+\input{../tables/Table_S07/source_data/settings}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}|>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model family} & \textbf{Setting} & \textbf{Specification} \\
+\midrule
+\BioToxSettingsRows
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage

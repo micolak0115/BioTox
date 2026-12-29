@@ -1,0 +1,44 @@
+\def\BioToxSettingsRows{%
+\textbf{ChemBERTa} & Input & Canonical SMILES \\
+ & Maximum length & 512 tokens \\
+ & Checkpoint & ChemBERTa-100M-MLM \\
+ & Readout & First token \\
+ & Embedding dimension & 768 \\
+ & Encoder learning rate & $2\times10^{-5}$ \\
+ & Head learning rate & $2\times10^{-4}$ \\
+\midrule
+\textbf{GraphMVP} & Input & OGB atom and bond features \\
+ & Checkpoint & GraphMVP-C \\
+ & Architecture & GIN \\
+ & Message-passing layers & 5 \\
+ & Hidden dimension & 300 \\
+ & Readout & Mean pooling \\
+ & Embedding dimension & 300 \\
+ & Encoder learning rate & $10^{-4}$ \\
+ & Head learning rate & $10^{-3}$ \\
+\midrule
+\textbf{Shared fine-tuning} & Prediction layer & Linear \\
+ & Optimizer & AdamW \\
+ & Weight decay & $10^{-4}$ \\
+ & Gradient norm limit & 1 \\
+ & Batch size & 32 \\
+ & Maximum epochs & 30 \\
+ & Patience & 6 epochs \\
+\midrule
+\textbf{Ensemble} & Input & Assay probabilities \\
+ & Aggregation & Arithmetic mean \\
+ & Candidate model counts & 1 to 8 \\
+ & Selected model count & 5 \\
+ & Selected models & GraphMVP, GCN, GIN, ECFP4 and ChemBERTa \\
+\midrule
+\textbf{Concatenation} & Input & Standardized molecular features \\
+ & Classifier & Logistic regression per assay \\
+ & Penalty & L1 or L2 \\
+ & Candidate $C$ & $\{0.001,0.01,0.1,1\}$ \\
+ & Candidate model counts & 1 to 8 \\
+ & Selected model count & 3 \\
+ & Selected models & GraphMVP, GCN and GIN \\
+ & Selected dimension & 900 \\
+ & Selected penalty & L1 \\
+ & Selected $C$ & 0.1 \\
+}

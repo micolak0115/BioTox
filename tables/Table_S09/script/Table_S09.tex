@@ -1,0 +1,68 @@
+\begin{table}[p]
+\centering
+\captionsetup{width=\linewidth,font=footnotesize,justification=raggedright,singlelinecheck=false}
+\caption{\textbf{Validation and test macro-AUPRC across fusion configurations.}
+Counts give the numbers of training, validation and test compounds for the fusion models. NR and SR denote nuclear receptor and stress response assays. Bold rows mark the highest validation macro-AUPRC (All) within each strategy and cohort, including shuffled controls.}
+\label{tab:assay-ap}
+\fontsize{10}{12.6}\selectfont
+\setlength{\tabcolsep}{2.1pt}
+\setlength{\aboverulesep}{1.3pt}
+\setlength{\belowrulesep}{1.3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c|cccccccc@{}}
+\toprule
+\multirow{2}{*}{\shortstack{Cohort\\(train/valid/test)}} & \multirow{2}{*}{Strategy} & \multirow{2}{*}{Head} &
+\multicolumn{3}{c}{Validation} & \multicolumn{3}{c}{Test} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+& & & NR & SR & All & NR & SR & All \\
+\midrule
+\multirow{9}{*}[-5pt]{\shortstack[c]{Primary MCF7\\(906/302/302)}} & \multirow{3}{*}{Early} & \textbf{L1} & \textbf{0.5120} & \textbf{0.5658} & \textbf{0.5344} & \textbf{0.5901} & \textbf{0.4189} & \textbf{0.5188} \\
+ &  & L2 & 0.4790 & 0.5123 & 0.4929 & 0.5327 & 0.4335 & 0.4914 \\
+ &  & MLP & 0.4098 & 0.5217 & 0.4564 & 0.5168 & 0.3892 & 0.4636 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Residual} & L1 & 0.5471 & 0.5598 & 0.5524 & 0.6217 & 0.4126 & 0.5346 \\
+ &  & L2 & 0.5576 & 0.5495 & 0.5542 & 0.6126 & 0.4254 & 0.5346 \\
+ &  & \textbf{MLP} & \textbf{0.5694} & \textbf{0.5685} & \textbf{0.5690} & \textbf{0.6164} & \textbf{0.4226} & \textbf{0.5356} \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Late} & L1 & 0.5703 & 0.5752 & 0.5723 & 0.6215 & 0.4545 & 0.5519 \\
+ &  & \textbf{L2} & \textbf{0.5697} & \textbf{0.5787} & \textbf{0.5735} & \textbf{0.6167} & \textbf{0.4393} & \textbf{0.5428} \\
+ &  & MLP & 0.5685 & 0.5616 & 0.5656 & 0.5685 & 0.4164 & 0.5051 \\
+\midrule
+\multirow{9}{*}[-5pt]{\shortstack[c]{Primary MCF7\\Shuffled\\(906/302/302)}} & \multirow{3}{*}{Early} & \textbf{L1} & \textbf{0.5414} & \textbf{0.4777} & \textbf{0.5149} & \textbf{0.5476} & \textbf{0.3449} & \textbf{0.4631} \\
+ &  & L2 & 0.4825 & 0.4614 & 0.4737 & 0.5255 & 0.3264 & 0.4425 \\
+ &  & MLP & 0.4048 & 0.3402 & 0.3779 & 0.4767 & 0.3196 & 0.4113 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Residual} & L1 & 0.5516 & 0.5067 & 0.5329 & 0.5912 & 0.3903 & 0.5075 \\
+ &  & \textbf{L2} & \textbf{0.5565} & \textbf{0.5172} & \textbf{0.5401} & \textbf{0.5793} & \textbf{0.3911} & \textbf{0.5009} \\
+ &  & MLP & 0.5385 & 0.5086 & 0.5261 & 0.5735 & 0.3814 & 0.4934 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Late} & \textbf{L1} & \textbf{0.5570} & \textbf{0.5183} & \textbf{0.5409} & \textbf{0.5874} & \textbf{0.3876} & \textbf{0.5042} \\
+ &  & L2 & 0.5503 & 0.5239 & 0.5393 & 0.5890 & 0.3883 & 0.5054 \\
+ &  & MLP & 0.5540 & 0.5035 & 0.5330 & 0.5908 & 0.3986 & 0.5107 \\
+\midrule
+\multirow{9}{*}[-5pt]{\shortstack[c]{Matched MCF7\\(400/146/148)}} & \multirow{3}{*}{Early} & \textbf{L1} & \textbf{0.5643} & \textbf{0.5979} & \textbf{0.5783} & \textbf{0.6342} & \textbf{0.3164} & \textbf{0.5018} \\
+ &  & L2 & 0.5166 & 0.5587 & 0.5342 & 0.5697 & 0.4221 & 0.5082 \\
+ &  & MLP & 0.4640 & 0.5507 & 0.5001 & 0.5851 & 0.3457 & 0.4853 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Residual} & L1 & 0.6716 & 0.6618 & 0.6675 & 0.6556 & 0.3507 & 0.5286 \\
+ &  & \textbf{L2} & \textbf{0.6709} & \textbf{0.6986} & \textbf{0.6825} & \textbf{0.6532} & \textbf{0.3705} & \textbf{0.5355} \\
+ &  & MLP & 0.6404 & 0.6783 & 0.6562 & 0.6680 & 0.3806 & 0.5483 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Late} & \textbf{L1} & \textbf{0.6760} & \textbf{0.7005} & \textbf{0.6862} & \textbf{0.6548} & \textbf{0.3799} & \textbf{0.5402} \\
+ &  & L2 & 0.6597 & 0.7088 & 0.6802 & 0.6596 & 0.4094 & 0.5554 \\
+ &  & MLP & 0.6491 & 0.7182 & 0.6779 & 0.5857 & 0.3725 & 0.4969 \\
+\midrule
+\multirow{9}{*}[-5pt]{\shortstack[c]{Matched HepG2\\(400/146/148)}} & \multirow{3}{*}{Early} & \textbf{L1} & \textbf{0.5807} & \textbf{0.6036} & \textbf{0.5902} & \textbf{0.5327} & \textbf{0.3699} & \textbf{0.4648} \\
+ &  & L2 & 0.5188 & 0.5662 & 0.5386 & 0.5440 & 0.3685 & 0.4708 \\
+ &  & MLP & 0.4686 & 0.6066 & 0.5261 & 0.5073 & 0.4180 & 0.4701 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Residual} & L1 & 0.6710 & 0.6999 & 0.6830 & 0.6409 & 0.3615 & 0.5245 \\
+ &  & \textbf{L2} & \textbf{0.6737} & \textbf{0.7072} & \textbf{0.6877} & \textbf{0.6369} & \textbf{0.3657} & \textbf{0.5239} \\
+ &  & MLP & 0.6590 & 0.7065 & 0.6788 & 0.6323 & 0.3900 & 0.5313 \\
+\addlinespace[5pt]
+ & \multirow{3}{*}{Late} & \textbf{L1} & \textbf{0.6786} & \textbf{0.7110} & \textbf{0.6921} & \textbf{0.6426} & \textbf{0.3730} & \textbf{0.5303} \\
+ &  & L2 & 0.6667 & 0.7152 & 0.6869 & 0.6369 & 0.3944 & 0.5359 \\
+ &  & MLP & 0.6522 & 0.7239 & 0.6821 & 0.6498 & 0.3981 & 0.5449 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\clearpage

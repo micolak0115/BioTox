@@ -1,0 +1,16 @@
+{
+  "ensemble": {
+    "validation_selected": "Ensemble_top5",
+    "selected_k": 5,
+    "full_model": "Ensemble_top8",
+    "full_test_best": false,
+    "test_winner_descriptive": "Ensemble_top5"
+  },
+  "multiview": {
+    "validation_selected": "Multiview_top3",
+    "selected_k": 3,
+    "full_model": "Multiview_top8",
+    "full_test_best": false,
+    "test_winner_descriptive": "Multiview_top6"
+  }
+}

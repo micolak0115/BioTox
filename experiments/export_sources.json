@@ -1,0 +1,7 @@
+{
+  "fusion/single/predictions_locked.npz": "d516dada526b462d5f423d4c62dead9db97cb6189c4f1004b15f6abf74b07303",
+  "fusion/single/selection_lock.json": "9bb0a448f55f29472c7eddb7f295121a5b10ebbb76bc0d53fec989ec0a37045b",
+  "fusion/oof/oof_predictions.npz": "7110c4aef8d9735befba370fae6a84cfa0c10a1ab12997fb91a7240c32f7b02c",
+  "fusion/oof/macro_metrics.tsv": "776d529149186d2816b05034d87517325d558b6e21002e38428dac937a3025f3",
+  "fusion/oof/endpoint_metrics.tsv": "620cefb7e05751baec789a106d3750ff8006a1dea2e93c8b53acc5b6fb12083f"
+}

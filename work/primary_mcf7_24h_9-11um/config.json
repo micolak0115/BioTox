@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "mode": "refit",
+  "inputs": {
+    "compounds": "data/shared/single/compound_metadata.csv",
+    "profiles": {
+      "MCF7": [
+        "data/bio/profiles/MCF7/profile.csv",
+        "data/bio/profiles/MCF7/centered.npz"
+      ],
+      "HepG2": [
+        "data/bio/profiles/HEPG2/profile.csv",
+        "data/bio/profiles/HEPG2/centered.npz"
+      ]
+    }
+  },
+  "models": {
+    "molecular": "experiments/chemical/single/predictions.npz",
+    "embeddings": [
+      "models/tox21_trained/GraphMVP_finetuned.npz",
+      "models/tox21_trained/GCN/features.npz",
+      "models/tox21_trained/GIN/features.npz"
+    ]
+  },
+  "output": "work/primary_mcf7_24h_9-11um",
+  "context": {
+    "cell": "MCF7",
+    "hours": 24,
+    "dose_um": [
+      9,
+      11
+    ],
+    "matched": false
+  },
+  "ensemble": [
+    "GraphMVP_finetuned",
+    "GCN",
+    "GIN",
+    "ECFP4",
+    "ChemBERTa_finetuned"
+  ],
+  "linear": {
+    "early_l1_C": 0.1,
+    "bio_l2_C": 0.001,
+    "max_iter": 5000,
+    "tol": 1e-06,
+    "seed": 11
+  },
+  "molecular_weight": 0.75,
+  "residual_mlp": {
+    "enabled": false,
+    "width": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "dropout": 0.5,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "epochs": [
+      50,
+      75,
+      55,
+      35,
+      45
+    ]
+  }
+}

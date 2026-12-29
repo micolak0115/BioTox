@@ -1,0 +1,31 @@
+inchikey,NR-AR,NR-AR-LBD,NR-AhR,NR-Aromatase,NR-ER,NR-ER-LBD,NR-PPAR-gamma,SR-ARE,SR-ATAD5,SR-HSE,SR-MMP,SR-p53,panel,compound
+AVOLMBLBETYQHX,Unchanged,New FP,Unchanged,Missing,Unchanged,Rescue,Missing,Rescue,New FP,Rescue,Unchanged,Rescue,D,etacrynic-acid
+BGYJFSXPRMOZJK,Unchanged,Missing,Unchanged,Rescue,Missing,Unchanged,Rescue,Unchanged,Missing,Unchanged,Missing,Rescue,D,lacidipine
+GXJABQQUPOEUTA,New FP,New FP,Unchanged,Rescue,Missing,Missing,Missing,Unchanged,Rescue,Rescue,Unchanged,Unchanged,D,bortezomib
+QAGYKUNXZHXKMR,Unchanged,Rescue,Unchanged,Missing,Missing,Missing,Missing,Missing,New FP,Rescue,Rescue,Missing,D,nelfinavir
+WPTTVJLTNAWYAO,Unchanged,Missing,Missing,Missing,Missing,Rescue,Missing,Missing,Rescue,Missing,Rescue,Missing,D,BRD-K22848513
+BBMULGJBVDDDNI,Unchanged,Missing,Unchanged,Missing,Unchanged,New FP,New FP,Missing,Missing,Missing,Rescue,Rescue,D,lasalocid
+BLMPQMFVWMYDKT,Unchanged,Missing,Unchanged,Missing,Missing,Missing,Missing,Unchanged,Rescue,Rescue,Unchanged,Unchanged,D,carfilzomib
+HHJUWIANJFBDHT,Unchanged,Missing,Missing,Unchanged,Unchanged,Missing,Missing,Missing,Rescue,Missing,Missing,Rescue,D,vindesine
+HYFHYPWGAURHIV,New FP,New FP,Missing,Rescue,Missing,New FP,Missing,Missing,Missing,Missing,Missing,Rescue,D,BRD-K76674262
+JXLYSJRDGCGARV,Unchanged,Missing,Unchanged,Missing,Missing,Missing,Missing,Unchanged,Rescue,Unchanged,Unchanged,Rescue,D,vinblastine
+KTEXNACQROZXEV,Unchanged,Rescue,Missing,Missing,Missing,Missing,Missing,Missing,Missing,Missing,Unchanged,Rescue,D,BRD-K28120222
+LPMXVESGRSUGHW,Unchanged,Unchanged,Unchanged,Rescue,Missing,New FP,Missing,Missing,Missing,Unchanged,Rescue,New FP,D,ouabain
+NFHRQQKPEBFUJK,Unchanged,Unchanged,Unchanged,Rescue,Missing,Unchanged,Missing,Unchanged,Rescue,Missing,Unchanged,Missing,D,devazepide
+WAEXFXRVDQXREF,New FP,Missing,Unchanged,Missing,Missing,New FP,New FP,Missing,Rescue,New FP,Unchanged,Rescue,D,vorinostat
+WYWHKKSPHMUBEB,Unchanged,New FP,Unchanged,Rescue,Unchanged,Unchanged,New FP,Unchanged,New FP,New FP,Unchanged,Rescue,D,thioguanine
+GZSOSUNBTXMUFQ,Correction,Correction,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Missing,Correction,Unchanged,Unchanged,Correction,E,diosmin
+BZMKNPGKXJAIDV,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Correction,E,cinalukast
+GSNOZLZNQMLSKJ,Unchanged,Unchanged,Correction,Correction,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Unchanged,E,trapidil
+INJOMKTZOLKMBF,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Correction,Unchanged,Correction,E,guanfacine
+IXORZMNAPKEEDV,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Correction,Unchanged,Unchanged,Unchanged,Unchanged,Correction,E,MD-920
+JRURYQJSLYLRLN,Unchanged,Missing,Correction,Correction,Unchanged,Unchanged,Unchanged,Unchanged,Correction,New FN,Missing,Missing,E,entacapone
+MQQNFDZXWVTQEH,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Correction,Missing,Unchanged,Correction,Missing,Unchanged,E,nafamostat
+PFTAWBLQPZVEMU,Unchanged,Unchanged,Correction,Unchanged,Unchanged,New FP,Correction,Missing,Unchanged,Unchanged,Missing,Correction,E,catechin
+PYZRQGJRPPTADH,Unchanged,Unchanged,Missing,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Correction,Missing,Correction,E,lamotrigine
+QBPFLULOKWLNNW,Unchanged,Unchanged,Unchanged,Correction,New FN,Unchanged,Correction,Unchanged,Unchanged,Correction,Unchanged,Unchanged,E,dantron
+VDOSWXIDETXFET,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Correction,Missing,Unchanged,Missing,Unchanged,Correction,E,afloqualone
+WJFKNYWRSNBZNX,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Correction,Unchanged,Unchanged,E,phenothiazine
+YCOYDOIWSSHVCK,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Unchanged,Correction,Rescue,Correction,Unchanged,Unchanged,Correction,E,vatalanib
+YLJREFDVOIBQDA,Unchanged,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Correction,Unchanged,Unchanged,Unchanged,Correction,Unchanged,E,tacrine
+ANMLJLFWUCQGKZ,Unchanged,Missing,Unchanged,Correction,Unchanged,Unchanged,Correction,Missing,Unchanged,New FP,New FN,Unchanged,E,talniflumate

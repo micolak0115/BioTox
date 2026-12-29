@@ -1,0 +1,18 @@
+{
+  "primary_views": [
+    "GraphMVP_finetuned",
+    "GCN",
+    "GIN",
+    "ECFP4",
+    "ChemBERTa_finetuned",
+    "GraphSAGE",
+    "GAT",
+    "Chemprop"
+  ],
+  "linear_probes_in_primary_aggregates": false,
+  "verified_concat_checkpoints": 8,
+  "verified_ensemble_predictions": 8,
+  "verified_table_rows": 26,
+  "test_compounds": 302,
+  "test_observed_labels": 2939
+}

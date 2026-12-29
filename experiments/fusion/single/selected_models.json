@@ -1,0 +1,32 @@
+{
+  "seed": 1,
+  "bio_compounds": 1510,
+  "split_sizes": {
+    "train": 906,
+    "valid": 302,
+    "test": 302
+  },
+  "selection_metric": "validation macro average precision across 12 endpoints",
+  "selected_main_models": {
+    "Early": {
+      "model": "Main_Early_L1",
+      "chemical_input": "Top-3 concatenation: fine-tuned GraphMVP + GCN + GIN",
+      "biological_input": "Gene978",
+      "learner": "L1 / LASSO; C=0.1"
+    },
+    "Residual": {
+      "model": "Main_Residual_MLP",
+      "chemical_input": "Top-5 probability ensemble: fine-tuned GraphMVP + GCN + GIN + ECFP4 + fine-tuned ChemBERTa",
+      "biological_input": "Gene978 residual correction",
+      "learner": "MLP; width=32; five initializations averaged"
+    },
+    "Late": {
+      "model": "Main_Late_L2",
+      "chemical_input": "Top-5 probability ensemble: fine-tuned GraphMVP + GCN + GIN + ECFP4 + fine-tuned ChemBERTa",
+      "biological_input": "Gene978 probability ensemble",
+      "learner": "Ridge/L2; chem weight=0.75, bio weight=0.25"
+    }
+  },
+  "negative_control": "single seed-1 within-split transcriptome row permutation; refit models",
+  "warning": "One shuffle is a negative control, not a permutation significance test. Bootstrap CIs are conditional/exploratory. See ../../docs/DESIGN.md for limitations."
+}

@@ -1,0 +1,10 @@
+{
+  "cpu_model": "Intel(R) Xeon(R) Gold 6130 CPU @ 2.10GHz",
+  "python": "3.9.25",
+  "numpy": "1.24.4",
+  "scipy": "1.13.1",
+  "sklearn": "1.5.2",
+  "torch": "2.2.2+cu121",
+  "torch_threads": 2,
+  "timing_scope": "CPU downstream head fit/inference; cached chemical representations; upstream excluded"
+}

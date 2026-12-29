@@ -1,0 +1,10 @@
+{
+  "chemical_predictions": "data/chem/oof/fold_{i}/chemical.npz",
+  "configuration_selection": "experiments/fusion/single/selection_lock.json",
+  "GraphMVP_and_ChemBERTa_fold_seed": 11,
+  "Gene978_L2_C": 0.001,
+  "chemical_weight": 0.75,
+  "selection": "fixed configuration, retrospective OOF; not nested selection",
+  "folds": 5,
+  "n_compounds": 1510
+}

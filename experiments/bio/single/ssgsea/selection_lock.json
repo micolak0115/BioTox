@@ -1,0 +1,98 @@
+{
+  "method": "GSEApy ssGSEA",
+  "version": "1.1.4",
+  "gmt_sha256": "fcf3a5471f973874f3c37996dc93a45a9c84edf7d7828bba54a7eb95af53bc45",
+  "n_pathways": 50,
+  "split": [
+    906,
+    302,
+    302
+  ],
+  "scaler_fit_n": 906,
+  "choices": {
+    "L1": {
+      "C": 0.1,
+      "validation_macro_ap": 0.22797511293280814
+    },
+    "L2": {
+      "C": 0.01,
+      "validation_macro_ap": 0.2529850868993462
+    },
+    "MLP": {
+      "width": 64,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "validation_macro_ap": 0.19941091005563916
+    }
+  },
+  "selected": "L2",
+  "trials": [
+    {
+      "head": "L1",
+      "C": 0.0001,
+      "validation_macro_ap": 0.08356576907032458
+    },
+    {
+      "head": "L1",
+      "C": 0.001,
+      "validation_macro_ap": 0.08356576907032458
+    },
+    {
+      "head": "L1",
+      "C": 0.01,
+      "validation_macro_ap": 0.09962705815019728
+    },
+    {
+      "head": "L1",
+      "C": 0.1,
+      "validation_macro_ap": 0.22797511293280814
+    },
+    {
+      "head": "L1",
+      "C": 1.0,
+      "validation_macro_ap": 0.20809292049577768
+    },
+    {
+      "head": "L2",
+      "C": 0.0001,
+      "validation_macro_ap": 0.20405011644457863
+    },
+    {
+      "head": "L2",
+      "C": 0.001,
+      "validation_macro_ap": 0.22730358487470748
+    },
+    {
+      "head": "L2",
+      "C": 0.01,
+      "validation_macro_ap": 0.2529850868993462
+    },
+    {
+      "head": "L2",
+      "C": 0.1,
+      "validation_macro_ap": 0.22535488946655333
+    },
+    {
+      "head": "L2",
+      "C": 1.0,
+      "validation_macro_ap": 0.2027116606450807
+    },
+    {
+      "head": "MLP",
+      "width": 32,
+      "validation_macro_ap": 0.18741073262541683
+    },
+    {
+      "head": "MLP",
+      "width": 64,
+      "validation_macro_ap": 0.19941091005563916
+    }
+  ],
+  "test_used_for_selection": false,
+  "score_stage": "computed from archived matched-DMSO-centered train-only ComBat responses before gene-wise scaling"
+}

@@ -1,0 +1,28 @@
+model	head_parameters	selected_candidate_fit_seconds	tuning_fit_seconds	stage_seconds	validation_head_inference_seconds	inference_n	inference_scope	shuffle_fit_seconds	selected_mixing_weight	late_weight_search_seconds_remeasured	reused_Bio_tuning_fit_seconds
+Bio_L1	11748	0.4416215699166059	2.58902296051383	2.6623004963621497	0.0010666493326425	302	head including prediction construction; cached frozen features/offset	0.4178130468353629			
+Bio_L2	11748	1.3805473633110523	14.884577231481671	14.959011754021049	0.000999130308628	302	head including prediction construction; cached frozen features/offset	1.4030404845252633			
+Bio_MLP	317180	3.855792865157128	8.342194431461394	8.430014212615788	0.0072498759254813	302	head including prediction construction; cached frozen features/offset	2.7961331456899643			
+Main_Chem_L1	10812	0.4827771140262484	3.205764560960233	3.2758188312873244	0.0008716145530343	302	head including prediction construction; cached frozen features/offset				
+Main_Early_L1	22548	1.0839375108480451	4.672826011665165	4.753349567763507	0.0017251465469598	302	head including prediction construction; cached frozen features/offset	1.1083448799327016			
+Main_Residual_L1	11748	0.6874191267415881	3.493576399050653	3.55865013692528	0.0008957032114267	302	head including prediction construction; cached frozen features/offset	0.4992966949939728			
+Main_Late_L1	11748				0.0007408848032355309	302	reuses selected Bio model; count its training once		0.75	0.05255755130201578	2.58902296051383
+Main_Chem_L2	10812	1.5713730175048113	18.347576858475804	18.416954637505118	0.0009803986176848	302	head including prediction construction; cached frozen features/offset				
+Main_Early_L2	22548	1.9224264193326237	37.77949527837336	37.8629441363737	0.0017235884442925	302	head including prediction construction; cached frozen features/offset	1.8814682867377996			
+Main_Residual_L2	11748	0.1702900948002934	1.738771882839501	1.8036772264167664	0.000906596891582	302	head including prediction construction; cached frozen features/offset	0.1533524114638567			
+Main_Late_L2	11748				0.0006209099665284157	302	reuses selected Bio model; count its training once		0.75	0.052637712098658085	14.884577231481671
+Main_Chem_MLP	292220	5.285010684281588	9.782946097664537	9.864167802967131	0.0069395061582326	302	head including prediction construction; cached frozen features/offset				
+Main_Early_MLP	605180	5.782113765366376	10.98652638308704	11.099978358484805	0.0101767033338546	302	head including prediction construction; cached frozen features/offset	4.576951203867793			
+Main_Residual_MLP	158620	2.264540904201567	4.417567162774503	4.491347528994083	0.0056367395445704	302	head including prediction construction; cached frozen features/offset	1.3397002955898643			
+Main_Late_MLP	317180				0.007626846432685852	302	reuses selected Bio model; count its training once		0.75	0.05281732138246298	8.342194431461394
+Full_Chem_L1	55404	2.9395102271810174	7.395227361470461	7.519631344825029	0.0042490428313612	302	head including prediction construction; cached frozen features/offset				
+Full_Early_L1	67140	4.005570982582867	11.820087224245071	11.958216673694553	0.0049745254218578	302	head including prediction construction; cached frozen features/offset	3.977583716623485			
+Full_Residual_L1	11748	0.2955766096711159	3.7307230457663536	3.794997865334153	0.0009851809591054	302	head including prediction construction; cached frozen features/offset	0.17555164359509945			
+Full_Late_L1	11748				0.0007202569395303726	302	reuses selected Bio model; count its training once		0.75	0.05232640169560909	2.58902296051383
+Full_Chem_L2	55404	3.2405775655061007	49.28800203464925	49.40945477690548	0.0042084529995918	302	head including prediction construction; cached frozen features/offset				
+Full_Early_L2	67140	8.713967277668417	65.74363076128066	65.86769701726735	0.0032468903809785	302	head including prediction construction; cached frozen features/offset	8.676339358091354			
+Full_Residual_L2	11748	0.1254497999325394	1.5009896028786898	1.5675222594290972	0.0006000269204378	302	head including prediction construction; cached frozen features/offset	0.11853915359824896			
+Full_Late_L2	11748				0.0006079385057091713	302	reuses selected Bio model; count its training once		0.75	0.0532746147364378	14.884577231481671
+Full_Chem_MLP	1481340	8.863567335531116	14.528386322781444	14.739010721445084	0.0208940813317894	302	head including prediction construction; cached frozen features/offset				
+Full_Early_MLP	897180	5.718583218753338	12.560456471517682	12.7835743855685	0.0162283154204487	302	head including prediction construction; cached frozen features/offset	3.952561308629811			
+Full_Residual_MLP	158620	2.1948760924860835	4.049118954688311	4.121484252624214	0.0056009888648986	302	head including prediction construction; cached frozen features/offset	1.2660644939169288			
+Full_Late_MLP	317180				0.00808358658105135	302	reuses selected Bio model; count its training once		0.75	0.05089204013347626	8.342194431461394

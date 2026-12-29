@@ -1,0 +1,58 @@
+{
+  "inputs": {
+    "compound_info": "data/bio/profiles/compoundinfo_beta.txt",
+    "tox21_smiles": "data/chem/tox21_smiles.csv"
+  },
+  "split_seed": 1,
+  "model_seeds": [
+    1
+  ],
+  "models": [
+    "GCN",
+    "GAT",
+    "GIN",
+    "GraphSAGE"
+  ],
+  "settings": {
+    "batch_size": 32,
+    "hidden_dim": 300,
+    "n_layers": 5,
+    "dropout": 0.5,
+    "graph_pooling": "mean",
+    "JK": "last",
+    "lr": 0.001,
+    "epochs": 200,
+    "patience": 30,
+    "min_delta": 0.0,
+    "residual": false
+  },
+  "split_counts": {
+    "Chem Train": 6538,
+    "Bio Train": 906,
+    "Validation": 302,
+    "Test": 302,
+    "Chem-only Total": 5951,
+    "Chem-only Removed": 319,
+    "Chem-only Retained": 5632
+  },
+  "supervision_source": "Tox21 only",
+  "checked_pairwise_overlap": {
+    "inchikey_first_block": 0,
+    "scaffold_keys": 0
+  },
+  "device_by_model": {
+    "GraphSAGE": "cuda:2",
+    "GIN": "cuda:1",
+    "GCN": "cuda:1",
+    "GAT": "cuda:0"
+  },
+  "split_sha256": {
+    "train": "8c5d8c2920de6817c755c57f459f9286915360cc98e630459517415da8905a69",
+    "valid": "3481cc24f865496680328fc05fcac0f60e09525484c73b65bcabb2207a1eeca7",
+    "test": "9a95d169f4181585764949888ba2cd2be7c3f7a872d3454c266c67a71f77d7a2"
+  },
+  "upstream_provenance": {
+    "optional_parent_h5ad": "lincs_merge_chemical_filter_select_align_aggregate.h5ad",
+    "original_config_name": "molecular_prediction_and_ensemble_v2.json"
+  }
+}

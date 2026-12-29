@@ -1,0 +1,40 @@
+panel_group	model	k	validation_macro_AUPRC	role
+individual	GraphMVP_finetuned		0.48320933302331076	view ranking
+individual	GCN		0.4753789513246194	view ranking
+individual	GIN		0.47232237268637056	view ranking
+individual	ECFP4		0.47091075713640307	view ranking
+individual	ChemBERTa_finetuned		0.4680093888390617	view ranking
+individual	GraphSAGE		0.44673224941767886	view ranking
+individual	GAT		0.39713496068552145	view ranking
+individual	Chemprop		0.3884417922910342	view ranking
+ensemble	Ensemble_top1	1	0.4832093330233107	candidate
+ensemble	Ensemble_top2	2	0.5037783876773413	candidate
+ensemble	Ensemble_top3	3	0.516022464090123	candidate
+ensemble	Ensemble_top4	4	0.525210770696137	candidate
+ensemble	Ensemble_top5	5	0.5459756291604926	selected within method
+ensemble	Ensemble_top6	6	0.5428924007517075	candidate
+ensemble	Ensemble_top7	7	0.5422709646301898	candidate
+ensemble	Ensemble_top8	8	0.5412453578659434	candidate
+multiview	Multiview_top1	1	0.4936863640980708	candidate
+multiview	Multiview_top2	2	0.5039855257874589	candidate
+multiview	Multiview_top3	3	0.511241324850394	selected within method
+multiview	Multiview_top4	4	0.5099241624667229	candidate
+multiview	Multiview_top5	5	0.4955645864867274	candidate
+multiview	Multiview_top6	6	0.4942214987852821	candidate
+multiview	Multiview_top7	7	0.4918206044778106	candidate
+multiview	Multiview_top8	8	0.4873005443991129	candidate
+bio	Bio_Gene978_L1		0.2708354812258089	candidate
+bio	Bio_Gene978_L2		0.318560115607214	highest Bio-only validation score
+bio	Bio_Gene978_MLP		0.2785320122290006	candidate
+bio	Bio_PC123_L1		0.2790959953415768	candidate
+bio	Bio_PC123_L2		0.3158244767185478	candidate
+bio	Bio_PC123_MLP		0.2047638338559526	candidate
+bio	Bio_AE123_L1		0.2623820749916762	candidate
+bio	Bio_AE123_L2		0.3037038652886488	candidate
+bio	Bio_AE123_MLP		0.2631478386548195	candidate
+bio	Bio_ssGSEA50_L1		0.2279751129328081	candidate
+bio	Bio_ssGSEA50_L2		0.2529850868993462	candidate
+bio	Bio_ssGSEA50_MLP		0.1994109100556391	candidate
+bio	Bio_Shuffled_L1		0.1037317552972693	shuffled control
+bio	Bio_Shuffled_L2		0.097191486861087	shuffled control
+bio	Bio_Shuffled_MLP		0.0994190057077605	shuffled control

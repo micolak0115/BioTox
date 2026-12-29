@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "permutation_self_matches": 0,
+  "selection_and_inputs_unchanged": true,
+  "prediction_lock_unchanged": true,
+  "original_chemical_predictions_reproduced": true,
+  "source_ranking_reproduced": true,
+  "split_and_scalers_verified": true,
+  "weighted_bootstrap_checked_against_sklearn": true,
+  "n_fusion_configurations": 18,
+  "n_metric_rows": 1872,
+  "total_seconds": 345.6207290291786
+}

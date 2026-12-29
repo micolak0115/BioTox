@@ -1,0 +1,1095 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small}
+\usepackage{threeparttable}
+\usepackage{float,pdflscape}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\Urlmuskip=0mu plus 1mu\relax
+
+\hypersetup{%
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7\baselineskip}
+\setlist{nosep,leftmargin=*}
+
+\newcommand{\AUPRC}{\mathrm{AUPRC}}
+\newcommand{\meanSD}[2]{#1\,{\tiny\(\pm\,#2\)}}
+\newcommand{\deltaCI}[3]{\shortstack{\ensuremath{#1}\\{\tiny [#2,\,#3]}}}
+\newcommand{\ctxmatch}{\shortstack{\ensuremath{\checkmark}\\{\tiny\strut}}}
+\newcommand{\ctxexplore}{\shortstack{\ensuremath{\triangle}\\{\tiny\strut}}}
+\newcommand{\ctxnomatch}{\shortstack{\ensuremath{\times}\\{\tiny\strut}}}
+\newcommand{\ctxmismatch}[1]{\shortstack{\ensuremath{\times}\\{\tiny(#1 duration)}}}
+\newcommand{\includegraphicsorplaceholder}[2][]{%
+  \IfFileExists{#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \begingroup
+    \setlength{\fboxsep}{1em}%
+    \fbox{\parbox[c][0.50\textheight][c]{0.88\linewidth}{%
+      \centering\textbf{Figure file unavailable}\\[0.75em]
+      \texttt{\detokenize{#2}}%
+    }}%
+    \endgroup
+  }%
+}
+
+\title{Quantifying the Biological Complementarity of Perturbation Transcriptomics to Molecular Structure in Tox21 Bioactivity Prediction}
+\author{%
+  Kyungwhan An\textsuperscript{1,2},
+  Ho Gym\textsuperscript{3},
+  Eunho Lee\textsuperscript{3},
+  Seong Gyu Choi\textsuperscript{3},\\
+  Sukyeon Ha\textsuperscript{4},
+  Suyeon Kim\textsuperscript{4,*},
+  Hwanjo Yu\textsuperscript{1,2,*}\\[0.5em]
+  \small\textsuperscript{1}Department of Computer Science and Engineering,\\
+  \small Pohang University of Science and Technology (POSTECH), Pohang,
+  Republic of Korea\\
+  \small\textsuperscript{2}Graduate School of Artificial Intelligence,\\
+  \small Pohang University of Science and Technology (POSTECH), Pohang,
+  Republic of Korea\\
+  \small\textsuperscript{3}BASGENBIO Inc., Seoul, Republic of Korea\\
+  \small\textsuperscript{4}School of Computer Science and Engineering,\\
+  \small Kyungpook National University, Daegu, Republic of Korea\\[0.5em]
+  \small\textbf{Contacts}\\
+  \small Kyungwhan An:
+  \href{mailto:micolak0115@postech.ac.kr}{micolak0115@postech.ac.kr};
+  ORCID: \href{https://orcid.org/0000-0001-9595-5130}{0000-0001-9595-5130}\\
+  \small Ho Gym:
+  \href{mailto:kkhh4@basgenbio.com}{kkhh4@basgenbio.com};
+  ORCID: \href{https://orcid.org/0009-0003-3137-745X}{0009-0003-3137-745X}\\
+  \small Eunho Lee:
+  \href{mailto:ehlee@basgenbio.com}{ehlee@basgenbio.com};
+  ORCID: \href{https://orcid.org/0009-0001-2679-131X}{0009-0001-2679-131X}\\
+  \small Seong Gyu Choi:
+  \href{mailto:sgchoi@basgenbio.com}{sgchoi@basgenbio.com};
+  ORCID: \href{https://orcid.org/0000-0002-2598-2747}{0000-0002-2598-2747} \\
+  \small Sukyeon Ha:
+  \href{mailto:sukyeon17@knu.ac.kr}
+  {sukyeon17@knu.ac.kr};
+  ORCID: \href{https://orcid.org/0009-0007-8192-3921}{0009-0007-8192-3921} \\
+  \small Suyeon Kim:
+  \href{mailto:kimsu55@knu.ac.kr}{kimsu55@knu.ac.kr};
+  ORCID: \href{https://orcid.org/0009-0000-9031-4094}{0009-0000-9031-4094};
+  Tel.: +82)10-9040-4814\\
+  \small Hwanjo Yu:
+  \href{mailto:hwanjoyu@postech.ac.kr}{hwanjoyu@postech.ac.kr};
+  ORCID: \href{https://orcid.org/0000-0002-7510-0255}{0000-0002-7510-0255};
+  Tel.: +82)10-5528-7006\\[0.5em]
+  \small\textsuperscript{*}Correspondence:
+  \href{mailto:kimsu55@knu.ac.kr}{kimsu55@knu.ac.kr};
+  \href{mailto:hwanjoyu@postech.ac.kr}{hwanjoyu@postech.ac.kr}
+}
+\date{}
+
+\begin{document}
+\doublespacing
+
+\maketitle
+\clearpage
+\linenumbers
+
+\begin{abstract}
+
+Molecular structure provides a strong basis for predicting bioactivity,
+but the additional predictive value of measured cellular responses remains
+unclear. We evaluated perturbation transcriptomics across 12 Tox21 assays
+using 1,510 compounds with LINCS L1000 profiles from MCF7 cells exposed
+for 24~h at 9--11~$\mu$M. We held molecular models fixed and compared
+early, residual and late fusion on a common scaffold split.
+Validation selected a weighted average of a five-model molecular ensemble
+and an L2-regularized transcriptome-only classifier. On 302 held-out
+compounds, this model increased mean area under the precision--recall
+curve (macro-AUPRC) from 0.5100 to 0.5428 (difference, $+0.0328$,
+95\% paired scaffold-bootstrap confidence interval, $+0.0032$ to $+0.0721$).
+Mean gains were $+0.021$ for nuclear receptor assays and $+0.050$ for
+stress response assays. The largest individual gain occurred for
+NR-Aromatase ($+0.203$). In a retrospective five-fold analysis,
+late fusion recovered 619 active compound--assay pairs compared with 566
+for the molecular ensemble at a screening depth of 10\% (1,507 pairs
+per model). In an exploratory comparison on the same 148 test compounds,
+the gain for NR-Aromatase varied between MCF7 at 24~h and HepG2 at 6~h.
+These findings support assay-specific gains from measured expression
+profiles and motivate controlled comparisons of profiling conditions.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} Tox21; LINCS L1000; bioactivity
+prediction; perturbation transcriptomics; molecular structure;
+multimodal learning
+
+\section{Introduction}
+
+Molecular structure is the primary basis for computational
+bioactivity prediction~\cite{wu2018moleculenet}, with predictive
+performance depending on how effectively molecular representations
+capture structure-activity relationships~\cite{deng2023keyelements}.
+Molecular representations have evolved from engineered descriptors
+and fingerprints~\cite{rogers} to molecular graphs
+~\cite{gilmer2017neural}, sequence embeddings
+~\cite{chithrananda2020chemberta}, three-dimensional structures
+~\cite{zhou2023unimol}, molecular images~\cite{zeng2022imagemol},
+and multiview representations~\cite{zhang2024mvmrl}.
+Large-scale pretraining has further improved predictive performance
+in data-limited settings~\cite{mendezlucio2024mole}.
+Despite these advances, biological responses elicited by compound
+exposure may not be fully captured by molecular structure alone,
+leaving room for further enhancement.
+
+Previous studies have incorporated
+diverse biological modalities~\cite{liu2023chemicalbiological},
+including biological knowledge~\cite{park2025cotox},
+cellular morphology~\cite{sanchezfernandez2023cloome},
+bioassays~\cite{zhang2025genotoxnet}, and pathological
+features~\cite{zhong2025hepatotoxicity}.
+Perturbation transcriptomics also offers a complementary approach
+by measuring compound-induced changes in gene expression
+~\cite{cattebeke2026integrating}.
+However, improved multimodal performance does not necessarily
+indicate that each modality contributes complementary predictive
+value~\cite{hessel2020multimodal}.
+For instance, removing or randomly shuffling compound-specific
+molecular representations had little effect on perturbation
+response prediction for unseen compounds
+~\cite{bai2026perturbation}.
+Furthermore, removing L1000-based supervision from molecular
+pretraining improved downstream ADMET prediction
+~\cite{sypetkowski2024molgps}.
+These findings suggest that additional modalities can be
+underutilized, redundant, or even detrimental to prediction,
+highlighting the need to systematically quantify their
+individual and complementary predictive contributions.
+
+We asked when perturbation transcriptomics adds predictive information
+to molecular structure across 12 Tox21 assays. We addressed this question
+in three ways.
+\begin{itemize}[leftmargin=*,itemsep=0.25em]
+\item We established molecular and transcriptome-only benchmarks using
+scaffold-disjoint partitions and evaluated both on the same test compounds.
+\item We compared early, residual and late fusion against molecular
+predictions and shuffled transcriptomic controls, then assessed sensitivity
+to the profiling context using compounds shared by MCF7 and HepG2.
+\item We quantified changes in active compound recovery at matched
+screening depths and examined which genes contributed to individual
+predictions.
+\end{itemize}
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Overview}
+
+We evaluated whether measured perturbation transcriptomics
+provides predictive information beyond molecular structure for
+the same compound. The study comprised two stages. First,
+molecular models and their combinations were benchmarked to
+establish strong molecular references. Second, the fixed
+molecular models were complemented with matched transcriptomic
+responses from MCF7 cells exposed for 24~h at 9 to
+11~$\mu$M. Transcriptome-only prediction and three fusion
+strategies were compared on the same held-out compounds.
+Predictive complementarity was examined at the assay, compound
+and gene levels, with assay context correspondence providing a
+biological basis for interpreting differences in performance.
+
+\subsection{Input data and biological context}
+
+\paragraph{Datasets and notation.}
+We integrated molecular structures and bioactivity labels from
+Tox21~\cite{huang} with perturbation-induced gene expression
+profiles from LINCS L1000~\cite{lincs}. An \emph{assay} is the experimental
+procedure, and its \emph{endpoint} is the biological response used to
+assign an active or inactive label. Predicting that label defines one
+binary classification \emph{task}. Each of the 12 assays contributed
+one endpoint, so we report performance by assay. Let $i$ index compounds
+and $e$ index assay endpoints. For compound $i$, $s_i$
+denotes its molecular structure, $y_{ie}\in\{0,1\}$ its observed
+assay label (inactive or active), and $\mathbf b_i\in\mathbb R^{978}$
+its preprocessed transcriptomic response. The molecular models
+use labeled pairs $(s_i,y_{ie})$, and multimodal models use
+matched observations $(s_i,\mathbf b_i,y_{ie})$. Missing labels
+were excluded from training and evaluation.
+
+We use \emph{molecular structure} for the arrangement of atoms and bonds
+encoded by SMILES and \emph{molecular representation} for the features supplied to
+a predictor, such as fingerprints or learned embeddings. Molecular models
+use only structural information at prediction time. Transcriptome-only
+models use only perturbation-induced expression profiles or features
+derived from them. Fusion models combine these modalities at the feature,
+residual or prediction level.
+
+\paragraph{Small molecules and bioactivity assays.}
+We evaluated seven nuclear receptor (NR) assays (AR, AR-LBD,
+AhR, Aromatase, ER, ER-LBD and PPAR-$\gamma$) and five stress
+response (SR) assays (ARE, ATAD5, HSE, MMP and p53). Molecular
+structures were standardized using RDKit~\cite{rdkit} and linked
+to LINCS by the first 14 characters of the InChIKey~\cite{inchi2015},
+which identify molecular connectivity without distinguishing
+stereoisomers. Tox21 labels represent assay-specific
+bioactivity rather than clinical toxicity.
+
+\paragraph{Perturbation transcriptomics.}
+LINCS Level~3 profiles retain normalized replicate-level gene
+expression prior to differential expression and consensus
+aggregation. To standardize the experimental context, we
+restricted the primary predictive analyses to MCF7
+profiles at 24~h and 9 to 11~$\mu$M. Compound matching yielded
+1,510 distinct connectivity identifiers with available
+transcriptomic profiles and at least one observed Tox21 label.
+We retained the 978 directly measured landmark genes.
+Compound identity was matched independently of correspondence
+between the experimental conditions of Tox21 and LINCS.
+
+\paragraph{Biological context correspondence.}
+We characterized the correspondence of each Tox21 assay to the
+MCF7 24-h and HepG2 6-h LINCS profiling contexts using three components:
+cellular, temporal and mechanistic correspondence
+(Table~\ref{tab:context-correspondence}). A match to the same cell line or its reporter derivative
+received 2 points, a tissue-related cellular proxy
+received 1 point, and a non-matching or unspecified cellular
+system received 0. Temporal correspondence received 2 points for identical exposure
+durations, 1 point for a nonzero difference of at most 8~h and 0 otherwise.
+For SR-ATAD5, we used the 16-h treatment duration reported in
+\href{https://pubchem.ncbi.nlm.nih.gov/bioassay/651632}{PubChem BioAssay 651632}.
+We assigned one mechanistic point to ARE, HSE, p53 and ATAD5 as
+stress-response reporters and zero to mitochondrial depolarization,
+receptor activity and enzyme activity. ATAD5 reports accumulation of a
+luciferase-tagged protein. Its inclusion in the stress-response group
+reflects the biological process monitored by the assay, not a direct
+measurement of transcription. This component was held constant across
+LINCS contexts because it describes the Tox21 endpoint.
+The sum of the three components ranges from 0 to 5. Scores were
+used descriptively to interpret assay-specific performance and
+did not enter model training, selection or fusion. The scoring
+scheme is an exploratory, ordinal characterization of biological
+correspondence, not a validated measure of context similarity.
+
+\paragraph{Bemis-Murcko scaffold-aware data splitting strategy.}
+We divided the 1,510 matched compounds into training, validation and test sets (906, 302 and 302 compounds, respectively) using Bemis-Murcko scaffolds~\cite{bemis}. The sets contained 532, 253 and 206 unique scaffolds, respectively, with no scaffold shared between sets. To provide more training data for molecular models, we included 5,632 additional Tox21 compounds without matched expression profiles after excluding 319 compounds sharing scaffolds with the paired validation or test sets. The resulting molecular training set contained 6,538 compounds, including all 906 paired training compounds. The 4,709 LINCS-only compounds were excluded from supervised training. Tables~\ref{tab:counts2}, \ref{tab:counts3} and~\ref{tab:counts4} report assay-specific counts for the molecular, paired and context-matched cohorts.
+
+\paragraph{Quality control and expression normalization.}
+Perturbation profiles with fewer than two replicates or
+plate-wise replicate Pearson correlations below 0.30
+were excluded. DMSO control profiles were additionally
+excluded when mitochondrial, ribosomal, or hemoglobin-associated
+expression exceeded three standard deviations from the
+corresponding distribution.
+
+Gene expression responses were calculated relative to
+plate-matched DMSO controls by subtracting the mean
+control expression from the treated expression profiles.
+Only the 978 directly measured LINCS L1000 landmark
+genes were retained.
+
+\paragraph{Batch correction and feature standardization.}
+Batch effects were corrected using ComBat~\cite{combat},
+with batch-specific parameters estimated exclusively
+from paired training profiles and subsequently applied
+to validation and test profiles. Profiles from unseen
+or missing batches, batches with fewer than two training
+profiles, and genes with non-estimable within-batch
+variance were left unchanged.
+
+Replicate profiles were summarized by the median
+expression response of each gene. Each gene was then
+standardized using the mean and standard deviation
+of the 906 paired training compounds. The resulting standardized 978-dimensional vector
+$\mathbf b_i$ was termed Gene978.
+
+We separately assessed batch effects in MCF7 profiles at 24~h.
+Of 7,556 profiles, 7,543 belonged to 94 batches with at least two
+profiles each. We compared associations of principal component (PC)
+scores with batch, plate and study phase. For this diagnostic only,
+we fitted ComBat across all retained profiles and projected the corrected
+profiles onto the original principal axes. We quantified batch association
+by adjusted $R^2$ for each of the 217 PCs accounting for 80\% of the
+original variance. In the original PC1--PC2 plane, we calculated the Euclidean
+distance from each batch centroid to the mean of all profiles at each stage
+and reported the median across batches. We also compared batch means for the PC most strongly
+associated with batch before correction (Fig.~\ref{fig:batch-diagnostic}).
+These diagnostic scores were excluded from model fitting and evaluation.
+
+\subsection{Model specification}
+
+
+\subsubsection{Molecular structure-based prediction}
+
+\paragraph{Model training and selection.}
+We evaluated eight molecular models: ECFP4 logistic regression, GCN, GAT, GIN, GraphSAGE, Chemprop, ChemBERTa and GraphMVP. Neural models used a shared molecular encoder and predicted 12 assay-specific logits. The predicted activity probability was obtained as $p_{ie}=\sigma(z_{ie})$, where $z_{ie}$ is the logit and $\sigma$ is the sigmoid function. Neural models were trained using unweighted binary cross-entropy, excluding missing labels. Logistic regression models were fitted separately for each assay using regularized binary cross-entropy. Unless otherwise specified, models and hyperparameters were selected by validation macro-AUPRC (the mean AUPRC across the 12 assays).
+
+\paragraph{Molecular fingerprints.}
+We generated 2,048-bit Morgan fingerprints (ECFP4)~\cite{rogers} with radius two and without chirality information. L2-regularized logistic regression models were fitted using LIBLINEAR (seed 1, tolerance $10^{-6}$ and a maximum of 5,000 iterations). The regularization parameter $C$ was selected from $\{0.001,0.01,0.1,1,10,100\}$, using a common value across assays. Both fingerprints and predicted probabilities were retained for fusion.
+
+\paragraph{Graph neural networks.}
+GCN, GAT, GIN and GraphSAGE~\cite{gcn,gat,gin,sage} were trained from scratch using atom and bond features. Each model comprised five message-passing layers with a hidden dimension of 300. The final atom representations were averaged to obtain a 300-dimensional molecular embedding, which was mapped to 12 assay-specific logits. Models were trained without residual connections using AdamW, a learning rate of $10^{-3}$, dropout of 0.5 and a batch size of 32. Training lasted up to 200 epochs with early stopping after 30 epochs without improvement. The checkpoint with the highest validation macro-AUPRC was retained. Two deterministic runs with seed 1 produced identical embeddings, logits and epoch-level metrics, excluding computational times.
+
+Chemprop~\cite{chemprop} was trained from scratch using five directed message-passing steps, a hidden dimension of 300 and a two-layer prediction network (hidden dimension 300, dropout 0.5). Training used 30 epochs and a batch size of 50, with the learning rate increasing from $10^{-4}$ to $10^{-3}$ over two epochs and then decreasing to $10^{-4}$. Checkpoints were selected using Chemprop's \texttt{prc-auc} metric, and reported AUPRC was recalculated using the same definition as for the other models. The 300-dimensional molecular embedding was retained (Table~\ref{tab:settings5}).
+
+\paragraph{Pretrained molecular models.}
+ChemBERTa~\cite{chemberta} was initialized using the pretrained ChemBERTa-100M-MLM checkpoint. Canonical SMILES were tokenized with a maximum length of 512, and the first token's final representation provided a 768-dimensional embedding. GraphMVP~\cite{graphmvp} was initialized using the GraphMVP-C checkpoint, with OGB atom and bond features, a five-layer GIN encoder and mean pooling to obtain a 300-dimensional embedding.
+
+Both models were fine-tuned with a linear prediction layer for the 12 assays using AdamW (weight decay $10^{-4}$, gradient-norm clipping at 1, batch size 32). Encoder learning rates were $2\times10^{-5}$ for ChemBERTa and $10^{-4}$ for GraphMVP, with tenfold higher rates for the prediction layers. Training lasted up to 30 epochs with early-stopping patience of six epochs. Logistic regression on fixed pretrained embeddings was evaluated separately (Table~\ref{tab:settings6}).
+
+\paragraph{Molecular reference models.}
+We combined molecular models to reduce dependence on any single representation. The eight models were ranked by validation macro-AUPRC, and ensembles were constructed by averaging the predicted probabilities of the top $k$ models:
+\begin{equation}
+ p_{ie}^{\mathrm{mol},k}=\frac{1}{k}\sum_{j=1}^{k}p_{ie}^{(m_j)},
+\label{eq:ensemble-selection}
+\end{equation}
+where $m_j$ denotes the model ranked $j$th and $k$ ranges from one to eight. The ensemble size was selected by validation macro-AUPRC. The selected ensemble comprised GraphMVP, GCN, GIN, ECFP4 logistic regression and ChemBERTa, with its prediction denoted by $p_{ie}^{\mathrm{mol}}$.
+
+For multiview prediction, we concatenated the embeddings of the same ranked model subsets. Continuous features were standardized using paired training data, while binary fingerprints were left unchanged. For each subset, L1- and L2-regularized logistic regression models were evaluated with $C\in\{0.001,0.01,0.1,1\}$ (64 configurations in total). The selected representation combined GraphMVP, GCN and GIN embeddings into 900 features. Ensembles and concatenated features from all eight models (4,616 features) were also evaluated. Molecular encoders and predictions were kept fixed during fusion.
+
+\subsubsection{Transcriptome-based prediction}
+
+\paragraph{Alternative transcriptomic representations.}
+In addition to Gene978, we evaluated PCA, an autoencoder and pathway enrichment scores. PCA123 was obtained by fitting PCA to the standardized paired training profiles using full singular value decomposition. The first 123 components explained 70.51\% of training variance.
+
+AE123 was obtained from a fully connected autoencoder with layer dimensions 978, 256, 123, 256 and 978, using ReLU activation except at the bottleneck and output layers. The autoencoder was trained to minimize mean squared reconstruction error using full-batch Adam (learning rate $10^{-3}$, no weight decay, seed 11). Validation error was evaluated every five epochs for up to 500 epochs, with early stopping permitted after 100 epochs and patience of 60 epochs. The checkpoint at epoch 125 was selected, and its encoder was kept fixed for prediction.
+
+We calculated single-sample gene set enrichment (ssGSEA) scores~\cite{barbie} for 50 Hallmark gene sets~\cite{liberzon} using GSEApy v1.1.4. Genes were ranked within each batch-adjusted profile before gene-wise standardization. We used rank and correlation normalization, gene set sizes from 1 to 1,000, no permutations and seed 11. All three alternative representations were standardized using paired training data before classifier fitting. The pathway scores reflect relative enrichment among measured landmark genes rather than direct measurements of pathway activity.
+
+\paragraph{Transcriptome-only prediction.}
+For each representation, we evaluated L1- and L2-regularized logistic regression models and a multilayer perceptron (MLP). Logistic regression was fitted separately for each assay using LIBLINEAR with $C\in\{10^{-4},10^{-3},10^{-2},10^{-1},1\}$, tolerance $10^{-6}$, at most 5,000 iterations and seed 11. The MLP comprised one hidden layer (32 or 64 units), ReLU activation, dropout of 0.5 and 12 assay-specific outputs initialized with small random weights and zero biases. It was trained using binary cross-entropy over observed labels and full-batch AdamW (learning rate $10^{-3}$, weight decay $10^{-2}$).
+
+Five MLPs were trained for each hidden width using seeds 11, 22, 33, 44 and 55. Validation performance was assessed at epochs 0 and 1 and every five epochs thereafter. Training lasted up to 200 epochs, with early stopping permitted after 50 epochs and patience of 40 epochs. For each initialization, the checkpoint with the highest validation macro-AUPRC was retained, and the five predicted probabilities were averaged. Twelve configurations were evaluated per representation (five L1, five L2 and two MLP widths). Gene978 with L2 regularization ($C=0.001$) was selected as the transcriptome-only reference. We selected the regularization strength or hidden width separately for each representation and classifier family by validation macro-AUPRC (Table~\ref{tab:settings7} and Fig.~\ref{fig:unimodal-validation}). All fusion models used Gene978.
+
+For input dimension $d$, the linear model contained $12(d+1)$ parameters. An MLP with $h$ hidden units contained $h(d+1)+12(h+1)$ parameters per initialization; ensemble parameter counts included all five members.
+
+\subsubsection{Multimodal integration}
+
+We evaluated three strategies for combining molecular structure and perturbation transcriptomics: early, residual and late fusion. Let $\mathbf x_i$ denote the molecular representation of compound $i$. Molecular models remained fixed throughout fusion training. We compared L1, L2 and MLP heads within each strategy and selected the highest validation macro-AUPRC across all 12 assays, both within strategy and overall (Table~\ref{tab:settings8} and Fig.~\ref{fig:fusion-validation}). For probability-based fusion, $p_{ie}^{\mathrm{mol}}$ denotes the selected five-model ensemble, or the eight-model ensemble in the additional analysis.
+
+\paragraph{Early fusion.}
+Molecular and transcriptomic features were concatenated and used to predict bioactivity:
+\begin{equation}
+ p_{ie}^{\mathrm{early}}=\sigma\!\left(f_e([\mathbf x_i;\mathbf b_i])\right),
+\label{eq:early}
+\end{equation}
+where $f_e$ is an assay-specific prediction function. The input contained 1,878 features (900 molecular and 978 transcriptomic), or 5,594 features when all eight molecular representations were included. We evaluated L1- and L2-regularized logistic regression and MLPs. For MLPs, predictions were averaged across five initializations.
+
+\paragraph{Residual fusion.}
+We evaluated whether perturbation transcriptomics could improve predictions from the fixed molecular ensemble by learning an additive correction on the log-odds scale:
+\begin{equation}
+ p_{ie}^{\mathrm{res}}=\sigma\!\left(\operatorname{logit}(\bar p_{ie}^{\mathrm{mol}})+g_e(\mathbf b_i)\right),
+\label{eq:residual}
+\end{equation}
+where $\bar p_{ie}^{\mathrm{mol}}$ is the molecular probability clipped to $[10^{-7},1-10^{-7}]$ for numerical stability, $\operatorname{logit}(p)=\log(p/(1-p))$, and $g_e$ is the transcriptomic correction. The molecular logit remained fixed during training.
+
+For linear corrections, $g_e(\mathbf b_i)=a_e+\mathbf b_i^{\mathsf T}\boldsymbol\beta_e$, where $a_e$ is an unpenalized intercept and $\boldsymbol\beta_e\in\mathbb R^{978}$ contains the gene coefficients. Parameters were fitted using binary cross-entropy with L1 or L2 regularization and L-BFGS-B. Nonlinear corrections used an MLP with 12 outputs trained using binary cross-entropy over observed labels, averaged across five MLP initializations.
+
+The intercept can change predictions independently of gene expression. Moreover, molecular predictions used for training the residual model were generated from models trained on the same compounds and may differ systematically from predictions for unseen compounds.
+
+\paragraph{Late fusion.}
+We combined molecular and transcriptome-only predictions by weighted probability averaging:
+\begin{equation}
+ p_{ie}^{\mathrm{late}}=w p_{ie}^{\mathrm{mol}}+(1-w)p_{ie}^{\mathrm{bio}},
+\label{eq:late}
+\end{equation}
+where $p_{ie}^{\mathrm{bio}}$ is the independently trained transcriptome-only prediction. A single weight $w\in\{0,0.25,0.50,0.75,1\}$ was selected across all assays for each learner family using validation macro-AUPRC. The selected molecular and transcriptomic weights were 0.75 and 0.25, respectively. No additional prediction layer was trained.
+
+At these weights, the fused probability lies between $0.75p_{ie}^{\mathrm{mol}}$ and $0.75p_{ie}^{\mathrm{mol}}+0.25$; its absolute change from the molecular prediction cannot exceed 0.25. The weights describe how predictions are combined, not the relative amounts of biological information in the two modalities.
+
+\paragraph{Shuffled-profile control.}
+Whole Gene978 profiles were permuted among compounds independently within each partition using seed 1, preserving gene-gene correlations while disrupting the compound-profile correspondence. Shuffled models used the measured-profile hyperparameters, MLP training epochs and probability mixing weights. This single permutation served as a negative control rather than a significance test. We report validation and test scores for the primary cohort, its shuffled control and both matched contexts (Table~\ref{tab:assay-ap}).
+
+\subsection{Evaluation of predictive complementarity}
+
+\paragraph{Predictive performance.}
+The primary metric was AUPRC, calculated as non-interpolated average precision using scikit-learn's \texttt{average\_precision\_score} function~\cite{saito}. AUPRC was calculated separately for each assay using observed labels and averaged across all 12 assays (macro-AUPRC). We compared unimodal models by assay group and by individual assay (Figs.~\ref{fig:unimodal-performance} and~\ref{fig:unimodal-assay-comparison}). Model selection was based on overall validation macro-AUPRC.
+
+We quantified transcriptomic complementarity as the change in AUPRC relative to the molecular reference on the same held-out compounds:
+\begin{equation}
+ \Delta\mathrm{AUPRC}_e=\mathrm{AUPRC}_e^{\mathrm{fus}}-\mathrm{AUPRC}_e^{\mathrm{mol}},
+\label{eq:auprc-gain}
+\end{equation}
+where positive values indicate improved prediction after fusion. We averaged the gains across assays and also summarized them separately for NR and SR assays (Fig.~\ref{fig:fusion-performance}).
+We used the same reference to compare assay-level gains for matched
+MCF7 and HepG2 profiles (Fig.~\ref{fig:matched-lincs}).
+
+\paragraph{Statistical analysis.}
+Uncertainty in primary test-set macro-AUPRC differences was estimated using a paired cluster bootstrap with 2,000 replicates, sampling the 206 test-set Bemis-Murcko scaffold groups with replacement (seed 20261214). All compounds in a sampled group were retained with weights reflecting its sampling multiplicity; identical weights were used across models and assays. Replicates missing either class in any assay of the corresponding analysis group were excluded (1,997, 1,998 and 1,999 valid replicates for all, NR and SR assays, respectively). Pointwise 95\% confidence intervals (CIs) were calculated from the 2.5th and 97.5th percentiles of the paired differences. Models and selected configurations were held fixed, so these intervals describe conditional test-set sampling uncertainty rather than retraining or split variability. No multiplicity adjustment was applied.
+
+\paragraph{Compound-level probability changes.}
+We assessed whether fusion increased the model output assigned to the observed bioactivity label. For a model $A$, this probability is $q_{ie}^{A}=p_{ie}^{A}$ for active compounds and $q_{ie}^{A}=1-p_{ie}^{A}$ for inactive compounds. We calculated the improvement in observed-label probability and the reduction in binary cross-entropy as
+\begin{equation}
+\begin{aligned}
+ G_{ie}&=(2y_{ie}-1)(p_{ie}^{\mathrm{fus}}-p_{ie}^{\mathrm{mol}}),\\
+ R_{ie}&=\log\frac{q_{ie}^{\mathrm{fus}}}{q_{ie}^{\mathrm{mol}}},
+\end{aligned}
+\label{eq:probability-gain}
+\end{equation}
+where positive values indicate a greater score assigned to the observed label or a lower binary cross-entropy, respectively. We also examined the raw change in predicted activity score, $p_{ie}^{\mathrm{fus}}-p_{ie}^{\mathrm{mol}}$. Because comparable probability calibration was not established, such changes are descriptive and are not interpreted as changes in the underlying probability of biological activity.
+
+\paragraph{Rescue and correction of molecular predictions.}
+Predicted probabilities at or above the classification threshold were classified as active. A rescue was defined as a false negative from the molecular model that became a true positive after fusion, and a correction as a false positive that became a true negative. The reverse transitions were counted as newly introduced errors. The net improvement was the number of rescues and corrections minus the number of new errors.
+
+We evaluated shared and model-specific classification thresholds separately. Shared thresholds comprised a fixed threshold of 0.5 and assay-specific thresholds that maximized the molecular reference's validation F1 score. Each shared threshold was applied unchanged to both molecular and measured-profile fusion predictions. Model- and assay-specific thresholds were selected on validation data using Youden's index (sensitivity plus specificity minus one). No threshold was optimized using test labels. For scatter plots, we centered the model scores at their applicable thresholds. Rescue and correction correspond to crossings of the classification boundary for active and inactive pairs, respectively. When thresholds differ, changes in centered scores reflect both score and threshold shifts.
+
+\paragraph{Five-fold scaffold-based evaluation.}
+For the compound-level analysis, we used five-fold scaffold-based out-of-fold (OOF) predictions for all 1,510 paired compounds, comprising 14,813 observed compound-assay pairs (1,228 active). For held-out fold $f$, fold $(f+1)\bmod 5$ served as validation and the remaining three folds as training (zero-indexed folds). Molecular training compounds sharing scaffolds with either holdout were excluded; molecular and transcriptome-only models were fitted within each rotation. The five selected molecular models used seed 11 for GraphMVP and ChemBERTa and seed 1 for GCN, GIN and ECFP4. Late L2 used the configuration selected on the seed-1 validation split (Gene978 L2, $C=0.001$, 75\% molecular and 25\% transcriptomic probabilities). For the threshold-based OOF analysis, the classification threshold was chosen separately for each model, assay and fold by maximizing F1 on the fold validation subset and applied to the held-out compounds (smallest maximizing cutoff). This differs from the Youden's index analysis above. Configuration selection used part of the study cohort; the OOF analysis is therefore retrospective rather than an independent nested model-selection experiment.
+
+\paragraph{Rank-based compound prioritization and early enrichment.}
+Each compound--assay pair represents one compound with an observed label for one assay. A compound selected in multiple assays contributes one pair per assay. To compare the models at matched screening depths without using classification thresholds, we ranked the held-out compounds with observed labels within each assay and fold by predicted activity score. At screening fraction $b\in\{0.05,0.10,0.20\}$, the same number $K_{fe}=\lceil bN_{fe}\rceil$ of highest-ranked compounds was selected by each model, where $N_{fe}$ is the number with observed labels in fold $f$ and assay $e$. The top 10\% was used for the illustrative compound-level analysis; 5\% and 20\% were exploratory sensitivity analyses (Figs.~\ref{fig:compound-level-rescue-correction} and~\ref{fig:screening-depth-sensitivity}). A rescue denotes an active pair entering the selected set after fusion; a correction denotes an inactive pair leaving it. Conversely, a new false positive (FP) denotes an inactive pair entering and a new false negative (FN) an active pair leaving. These are selection transitions, not threshold-based classification errors.
+
+Let $P_{fe}$ be the number of active pairs and $H_{fe}$ the number of selected active pairs in fold $f$ and assay $e$. We summed $H_{fe}$ across folds and assays to obtain active pairs recovered, denoted by $H$. Micro-averaged precision and recall were $H/\sum_{f,e} K_{fe}$ and $H/\sum_{f,e}P_{fe}$, respectively. Macro precision and recall were calculated by pooling the five held-out folds within each assay and averaging the corresponding assay-specific metrics equally across the 12 assays. The enrichment factor (EF) was defined relative to uniform random selection within each assay and fold:
+\begin{equation}
+ \mathrm{EF}(b)=\frac{\sum_{f,e}H_{fe}}{\sum_{f,e}K_{fe}P_{fe}/N_{fe}}.
+\label{eq:screening-enrichment}
+\end{equation}
+An EF of 1 denotes random selection in expectation. The two models share the same denominators at each depth. At matched capacity, the net number of active pairs recovered equals rescues minus new FNs, and also corrections minus new FPs. The top 15 compounds by rescue and correction count at the top-10\% screening depth were selected retrospectively, with ties broken by ascending connectivity InChIKey. Event counts refer to compound-assay pairs, not unique compounds or clinical toxicity events.
+
+\paragraph{Gene contributions.}
+
+For each assay, we ranked genes by the mean absolute product of their fold-specific L2 coefficient and preprocessed expression, averaged over held-out compounds with observed labels. This measures contributions to the transcriptomic logit rather than the contribution of individual genes to fusion performance. We displayed the eight highest-ranked genes per assay, grouping the four assays in which Gene978 L2 exceeded both molecular references in test AUPRC separately from the other eight (Figs.~\ref{fig:assay-specific-gene-importance} and~\ref{fig:remaining-genes}). This descriptive grouping does not imply statistical significance.
+
+
+\paragraph{Matched LINCS context analysis.}
+For an exploratory comparison, we restricted both MCF7 (24~h) and
+HepG2 (6~h) profiles to 9--11~$\mu$M. The 694 compounds with
+profiles in both contexts retained their original scaffold assignments
+(400 training, 146 validation and 148 test compounds). We held molecular
+predictions fixed and refitted the transcriptomic and fusion heads
+separately by context using the primary hyperparameters and MLP epochs.
+The matched analysis included 976 MCF7 and 778 HepG2 profiles. We compared
+learners within each strategy by validation macro-AUPRC and retained
+Late L2 with a molecular weight of 0.75 as a fixed reference. For each strategy, we summarized context sensitivity as the mean absolute difference between MCF7 and HepG2 in test AUPRC gain over the Top-5 ensemble across the 12 assays. We also compared the signs of unrounded assay-level AUPRC differences from the Top-5 ensemble between contexts for the selected early fusion model (Fig.~\ref{fig:matched-lincs}).
+For the five-fold analysis, we refitted Gene978 L2 on the matched
+training folds and used the archived molecular predictions.
+
+\section{Results}
+
+\subsection{Batch effects in LINCS profiles}
+After ComBat, all 94 batch centroids were closer to the overall profile
+mean in the original PC1--PC2 plane. The median distance fell from 3.05
+to 0.33 (Fig.~\ref{fig:batch-diagnostic}A,B).
+In the MCF7 diagnostic cohort, batch identity accounted for the
+largest share of variation in PC5 before correction (adjusted
+$R^2=0.495$). After ComBat, the adjusted $R^2$ on the same axis
+was $-0.009$ (Fig.~\ref{fig:batch-diagnostic}). This near-zero
+association describes the profiles used to estimate the correction.
+
+\subsection{Establishing strong molecular reference models}
+
+We trained eight molecular models on 6,538 compounds, including 906 with matched expression profiles and 5,632 additional compounds. We compared individual models, probability ensembles and feature concatenations on the same 302 test compounds (Figs.~\ref{fig:unimodal-performance} and~\ref{fig:unimodal-assay-comparison}). We selected models on the validation set (Fig.~\ref{fig:unimodal-validation}).
+
+Fine-tuned GraphMVP ranked first among individual molecular models on the validation set (macro-AUPRC 0.483) and
+achieved the highest test macro-AUPRC for both nuclear receptor
+(NR) and stress response (SR) assays
+(\(\mathrm{AUPRC}_{\mathrm{NR}}=0.562\) and
+\(\mathrm{AUPRC}_{\mathrm{SR}}=0.348\)).
+Notably, ECFP4-based logistic regression remained competitive
+for NR assays (\(\mathrm{AUPRC}_{\mathrm{NR}}=0.540\)),
+whereas fine-tuned ChemBERTa achieved comparable performance
+for SR assays (\(\mathrm{AUPRC}_{\mathrm{SR}}=0.341\)).
+
+Probability ensembling further improved predictive performance.
+The Top-5 ensemble, comprising GraphMVP, GCN, GIN,
+ECFP4-LR, and ChemBERTa, achieved the highest overall
+validation macro-AUPRC (0.546) and outperformed all individual
+molecular models on the test set
+(\(\mathrm{AUPRC}_{\mathrm{NR}}=0.596\) and
+\(\mathrm{AUPRC}_{\mathrm{SR}}=0.390\)).
+Extending the ensemble to all eight models reduced performance
+in both assay groups
+(\(\mathrm{AUPRC}_{\mathrm{NR}}=0.588\) and
+\(\mathrm{AUPRC}_{\mathrm{SR}}=0.376\)),
+indicating that additional models do not necessarily improve
+ensemble performance.
+
+For multiview feature concatenation, the Top-3
+configuration, comprising GraphMVP, GCN, and GIN,
+achieved the highest overall validation macro-AUPRC (0.511),
+with test macro-AUPRCs of 0.544 for NR and 0.343 for SR
+assays. Concatenating all eight molecular representations
+improved test performance for SR assays
+(\(\mathrm{AUPRC}_{\mathrm{SR}}=0.389\)), but marginally
+reduced performance for NR assays
+(\(\mathrm{AUPRC}_{\mathrm{NR}}=0.541\)) and yielded
+lower overall validation performance.
+
+Based on validation macro-AUPRC across all 12 assays,
+we retained the Top-5 ensemble and the Top-3
+multiview configuration as strong molecular references
+for subsequent transcriptomic integration.
+
+
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{../figures/Figure_01/Figure_01.pdf}
+\caption{\textbf{Unimodal test performance.} \textbf{(A--C)} Macro-AUPRC for nuclear receptor (NR), stress response (SR) and all 12 assays, respectively, on 302 compounds. Bold labels and scores denote validation-selected models. Hatching identifies the full ensemble and concatenation, each comprising all eight molecular models, and shuffled transcriptomic controls.}
+\label{fig:unimodal-performance}
+\end{figure}
+
+\subsection{Systematic evaluation of transcriptomic representations
+for bioactivity prediction}
+
+To identify informative transcriptomic features for multimodal
+integration, we benchmarked four feature sets: 978 landmark
+genes (Gene978), principal components (PCA123), autoencoder
+embeddings (AE123), and pathway enrichment scores (ssGSEA).
+To account for differences in model architecture and
+regularization, each feature set was evaluated using
+Lasso (L1)- and Ridge (L2)-regularized logistic regression
+and a multilayer perceptron (MLP).
+
+Neither dimensionality reduction nor pathway-level aggregation
+improved overall validation performance beyond Gene978 with
+L2 regularization, which achieved the highest validation
+macro-AUPRC across all 12 assays (0.319), followed by
+PCA123 (0.316), AE123 (0.304), and ssGSEA (0.253),
+each with L2 regularization. We therefore retained Gene978
+for subsequent multimodal integration.
+
+Evaluation on the same 302 test compounds used to benchmark
+the molecular reference models revealed distinct predictive
+profiles across assay groups (Fig.~\ref{fig:unimodal-performance}).
+The validation-selected Gene978 L2 model substantially
+underperformed the Top-5 molecular ensemble for NR assays
+(\(\mathrm{AUPRC}_{\mathrm{NR}}=0.278\) versus \(0.596\)),
+but achieved comparable performance for SR assays
+(\(\mathrm{AUPRC}_{\mathrm{SR}}=0.386\) versus \(0.390\)).
+Compound-level permutation of Gene978 reduced the corresponding
+macro-AUPRCs to 0.099 and 0.119, respectively, supporting
+the predictive relevance of compound-specific transcriptional
+responses.
+
+At the individual assay level, Gene978 L2 outperformed both
+molecular reference models for four of the 12 assays:
+NR-Aromatase, SR-ARE, SR-ATAD5, and SR-p53, with absolute
+AUPRC differences of 0.164, 0.096, 0.091, and 0.079,
+respectively, relative to the stronger molecular reference
+for each assay (Fig.~\ref{fig:unimodal-assay-comparison}). These assay-specific advantages identify
+potential opportunities for biological complementarity,
+but do not establish whether transcriptomics provides
+incremental predictive information beyond molecular structure.
+We subsequently assessed this contribution through
+multimodal integration.
+
+
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{../figures/Figure_02/Figure_02.pdf}
+\caption{\textbf{Assay-specific test AUPRC.} \textbf{(A)} Nuclear receptor assays. \textbf{(B)} Stress response assays. Bold type marks assays in which Gene978 $\times$ L2 exceeded both molecular references. Shading marks group means and hatching denotes shuffled profiles.}
+\label{fig:unimodal-assay-comparison}
+\end{figure}
+
+\clearpage
+\subsection{Assay-specific transcriptomic complementarity}
+
+To quantify the incremental predictive contribution of
+perturbation transcriptomics, we evaluated three integration
+strategies: early fusion through feature concatenation,
+residual fusion through additive logit correction, and
+late fusion through probability aggregation.
+Each strategy was evaluated using L1- and L2-regularized
+logistic regression and an MLP, yielding nine multimodal
+configurations.
+
+Based on validation macro-AUPRC across all 12 assays,
+L1-regularized logistic regression was selected for early
+fusion (0.5344), an MLP for residual fusion (0.5690),
+and L2-regularized logistic regression for late fusion
+(0.5735; Fig.~\ref{fig:fusion-validation}). While early fusion underperformed the Top-5
+molecular ensemble (0.5460), both residual and late fusion
+improved predictive performance across all three classifier
+configurations. Late fusion with L2 regularization achieved
+the highest overall validation macro-AUPRC and was retained
+for subsequent compound-level analysis.
+
+Evaluation on the shared test set of 302 compounds revealed
+assay-dependent improvements across the three integration
+strategies (Fig.~\ref{fig:fusion-performance}). Table~\ref{tab:assay-ap}
+reports validation and test macro-AUPRC for 36 fusion configurations,
+including shuffled controls and the matched-context comparisons.
+Early fusion improved predictive performance for SR assays
+(\(\Delta\mathrm{AUPRC}_{\mathrm{SR}}=+0.029\)),
+but marginally reduced performance for NR assays
+(\(\Delta\mathrm{AUPRC}_{\mathrm{NR}}=-0.006\)).
+In contrast, residual fusion improved performance in both
+assay groups
+(\(\Delta\mathrm{AUPRC}_{\mathrm{NR}}=+0.020\) and
+\(\Delta\mathrm{AUPRC}_{\mathrm{SR}}=+0.033\)).
+Late fusion yielded the largest improvements, increasing
+macro-AUPRC from 0.596 to 0.617 for NR assays and from
+0.390 to 0.439 for SR assays
+(\(\Delta\mathrm{AUPRC}_{\mathrm{NR}}=+0.021\) and
+\(\Delta\mathrm{AUPRC}_{\mathrm{SR}}=+0.050\)).
+Across all 12 assays, validation-selected Late L2 increased
+overall test macro-AUPRC from 0.5100 to 0.5428
+($\Delta\mathrm{AUPRC}=+0.0328$; 95\% CI, +0.0032 to +0.0721).
+The corresponding NR and SR gains had CIs of -0.0123 to
++0.0529 and +0.0015 to +0.1278, respectively; these do not
+establish a difference between the two assay groups.
+Late L1 attained a higher observed test macro-AUPRC (0.5519),
+but we retained Late L2 based on validation performance.
+Gene978 L2 and the validation winner within each fusion strategy achieved higher test macro-AUPRC with measured profiles than with shuffled profiles in both assay groups (Fig.~\ref{fig:fusion-performance}A,B). Across all nine fusion configurations, the only exception was Late MLP for NR assays (0.5685 versus 0.5908, Table~\ref{tab:assay-ap}). Across all 12 assays, Late L2 achieved 0.5428 with measured profiles and 0.5054 with shuffled profiles.
+
+At the individual assay level, all three integration
+strategies improved predictive performance for the four
+assays in which Gene978 independently outperformed both
+molecular reference models: NR-Aromatase, SR-ARE,
+SR-ATAD5, and SR-p53.
+NR-Aromatase exhibited the largest improvement across
+all integration strategies, with late fusion achieving
+an absolute AUPRC gain of 0.203.
+
+Importantly, late fusion improved predictive performance
+across all five SR assays, including HSE and MMP, for which
+Gene978 alone underperformed the molecular ensemble
+(\(\Delta\mathrm{AUPRC}=+0.056\) and \(+0.039\),
+respectively). These results suggest that incremental predictive utility is
+not restricted to assays for which transcriptomics exhibits
+superior unimodal performance.
+
+Nevertheless, transcriptomic integration did not uniformly
+improve bioactivity prediction. All three strategies reduced
+predictive performance for NR-PPAR-\(\gamma\), with absolute
+AUPRC reductions of 0.200, 0.051, and 0.099 for early,
+residual, and late fusion, respectively.
+
+The assay-specific gains were consistent with a potential role
+for biological context correspondence (Table~\ref{tab:context-correspondence}).
+In MCF7, NR-Aromatase had the highest context score (4), reflecting
+the shared MCF7 cellular background and 24-h exposure, and the
+largest Late L2 gain ($\Delta$AUPRC = +0.203). For MCF7, mean primary test gains at scores
+0, 1, 2 and 4 were $+0.039$, $-0.003$, $+0.034$ and $+0.203$ across
+1, 5, 5 and 1 assays, respectively.
+Gains varied within a score group. For example, NR-AR showed
+negligible change whereas SR-ATAD5 improved by 0.069, although
+both scored 2. These descriptive patterns suggest that
+context correspondence may facilitate complementarity but
+do not establish its independent contribution to performance.
+
+
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\makebox[\linewidth][c]{\includegraphics[width=1.10\linewidth,height=0.82\textheight,keepaspectratio]{../figures/Figure_03/Figure_03.pdf}}
+\caption{\textbf{Unimodal and fusion performance in the primary MCF7 cohort.} \textbf{(A,B)} Test macro-AUPRC for NR and SR assays. Each pair compares measured and shuffled profiles for Gene978 L2 or the validation winner within a fusion strategy. Signed values show the difference in test macro-AUPRC between each model and the Top-5 molecular ensemble (dark bar and dotted line), calculated before rounding. Positive values indicate improvement over this reference. Bold model labels identify the overall validation winner. \textbf{(C,D)} Assay-level differences from the Top-5 ensemble and their sums ($\Sigma$) for Gene978 and the three validation winners. Bold assay labels indicate gains for all four predictors. Colors saturate at $\pm0.250$.}
+\label{fig:fusion-performance}
+\end{figure}
+
+\clearpage
+\subsection{Compound-level prioritization and early enrichment}
+
+To quantify compound-level predictive benefits, we evaluated
+all 1,510 paired compounds using five-fold scaffold-based
+OOF predictions (14,813 observed compound-assay pairs).
+Pooled macro-AUPRC increased from 0.4636 to 0.4995.
+Under model-, fold- and assay-specific validation F1 thresholds,
+Late L2 rescued 80 false negatives and corrected 367 false
+positives, while introducing 170 new false positives and
+40 new false negatives.
+However, activity scores increased in 79 of the 80 rescues
+and decreased in only 28 of the 367 corrections. This
+discordance, together with the net increase of 1,570 errors
+when reusing the molecular thresholds (194 rescues, 10
+corrections, 1,765 new false positives and nine new false
+negatives), illustrates how classification transitions depend
+on operating thresholds and score scales.
+
+To control for different selection sizes, we compared the
+same OOF predictions under matched screening budgets
+(Fig.~\ref{fig:compound-level-rescue-correction}).
+At the top-10\% screening depth, each model selected 1,507
+compound-assay pairs. After fusion, 331 pairs entered and
+331 left the selected set, of which 85 and 32, respectively,
+were active. In addition, 299 inactive pairs were removed,
+while 246 inactive pairs entered. Thus, the number of active
+pairs recovered increased from 566 to 619 (+53; 9.4\%
+relative increase), compared with 125.0 expected under random
+selection. The EF increased from 4.53 to 4.95, micro precision
+from 37.56\% to 41.07\%, and micro recall from 46.09\% to
+50.41\% (Fig.~\ref{fig:compound-level-rescue-correction}A-C).
+The top-5\% and top-20\% sensitivity comparisons recovered
+28 (400 to 428) and 62 (746 to 808) additional active pairs,
+respectively (Fig.~\ref{fig:screening-depth-sensitivity}).
+Macro precision, macro recall and EF also increased at all
+three screening depths, although the effects varied by assay.
+At 10\%, the largest gains occurred for SR-p53 (+18 active
+pairs) and NR-Aromatase (+17), whereas NR-AR showed no net
+gain. These analyses are based on the same retrospective OOF
+predictions and do not establish independent reproducibility.
+
+Several compounds showed changes across multiple assays
+(Fig.~\ref{fig:compound-level-rescue-correction}D,E).
+Etacrynic acid was newly prioritized in ER-LBD, ARE, HSE and
+p53, while entering the selected sets incorrectly for AR-LBD
+and ATAD5. Bortezomib was rescued in Aromatase, ATAD5 and HSE,
+and carfilzomib in ATAD5 and HSE. Diosmin was removed from
+five selected sets (AR, AR-LBD, ER-LBD, ATAD5 and p53),
+all of which had inactive labels. Vorinostat and thioguanine incurred more new selection errors
+than rescues. These examples illustrate relative prioritization,
+not changes in intrinsic bioactivity or compound-specific mechanisms.
+
+\clearpage
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\makebox[\linewidth][c]{\includegraphics[width=1.10\linewidth,height=0.82\textheight,keepaspectratio]{../figures/Figure_04/Figure_04.pdf}}
+\caption{\textbf{Compound prioritization at 10\% screening depth.} \textbf{(A)} Changes in selection after fusion. \textbf{(B)} Active pairs recovered and enrichment factor (EF) relative to random selection. \textbf{(C)} Pooled precision and recall. Brackets show gains over the Top-5 ensemble in percentage points (pp). \textbf{(D,E)} The 15 compounds with the most rescues and corrections, respectively. Circles and open squares mark changes for active and inactive pairs. Pale cells indicate unchanged selection and gray cells missing labels. Side bars count transitions. Bold assays are those highlighted in Fig.~\ref{fig:unimodal-assay-comparison}.}
+\label{fig:compound-level-rescue-correction}
+\end{figure}
+\clearpage
+\subsection{Assay-specific gene contributions}
+
+To assess the biological relevance of transcriptomic
+predictions, we ranked genes by their mean absolute
+contributions to assay-specific logits in the transcriptomic
+component (Figs.~\ref{fig:assay-specific-gene-importance} and~\ref{fig:remaining-genes}).
+Prominent contributors included \textit{TXNRD1} and \textit{HMOX1} for
+SR-ARE, established NRF2-regulated genes involved in
+antioxidant responses \cite{Reichard2007NRF2}, and \textit{CDKN1A}
+for SR-p53, a direct transcriptional target of p53
+\cite{ElDeiry1993WAF1}.
+Notably, \textit{CCND1} ranked highly for NR-Aromatase, which
+exhibited the largest AUPRC gain.
+The estrogen-responsive transcription of \textit{CCND1} in MCF7
+cells \cite{Sabbah1999CyclinD1} is consistent with the
+estrogen-dependent reporter system underlying the Tox21
+aromatase assay \cite{Chen2015Aromatase}.
+
+These gene rankings provide biologically plausible associations
+with the corresponding assay biology rather than evidence
+of causal mechanisms.
+
+
+
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{../figures/Figure_05/Figure_05.pdf}
+\caption{\textbf{Transcriptomic contributions to assay-specific logits.} \textbf{(A--D)} Aromatase, ARE, ATAD5 and p53, respectively. Bars show the eight largest mean absolute contributions to the transcriptomic logit of Late $\times$ L2 in each assay.}
+\label{fig:assay-specific-gene-importance}
+\end{figure}
+
+\clearpage
+
+\subsection{Comparison across LINCS contexts}
+Late L1 ranked first on the 146 matched validation compounds in both contexts, with macro-AUPRCs of 0.6862 for MCF7 and 0.6921 for HepG2 (Fig.~\ref{fig:fusion-validation}). On the same 148 test compounds, the Top-5 molecular ensemble achieved a macro-AUPRC of 0.5185. Relative to this baseline, the validation-selected models within each strategy changed macro-AUPRC by $-0.0167$ and $-0.0537$ for Early L1, $+0.0170$ and $+0.0055$ for Residual L2, and $+0.0217$ and $+0.0118$ for Late L1 in MCF7 and HepG2, respectively (Table~\ref{tab:assay-ap}). The mean absolute difference in assay-level gains between contexts was 0.090 for Early L1, 0.027 for Residual L2 and 0.018 for Late L1. The direction of change differed across contexts for three, four and six assays, respectively.
+
+With Late L2 fixed from the primary analysis, test macro-AUPRC increased by $+0.0369$ in MCF7 and $+0.0174$ in HepG2 (Fig.~\ref{fig:matched-lincs}). For NR-Aromatase,
+AUPRC changed from 0.377 to 0.615 with MCF7 and to 0.374 with HepG2
+(12 active compounds among 111 labeled compounds). Across the five
+held-out folds, the molecular ensemble recovered 308 active pairs
+at 10\% screening depth, compared with 335 for MCF7 and 325 for HepG2
+among 711 selections per model.
+Early L1 showed opposite test AUPRC changes relative to the Top-5 ensemble in MCF7 and HepG2 for NR-Aromatase ($+0.271$ and $-0.141$), NR-ER ($+0.014$ and $-0.052$) and SR-ARE ($-0.090$ and $+0.069$), respectively.
+For SR-MMP, the context score rose from 0 for MCF7 to 3 for HepG2,
+while the matched Late L2 test AUPRC gain declined from +0.056 to +0.036
+(Table~\ref{tab:context-correspondence}).
+Cell line and exposure duration varied together, so their individual
+effects cannot be separated.
+
+\section{Discussion}
+
+\textbf{The biological complementarity of perturbation transcriptomics
+is selective and assay-dependent.}
+Substantial predictive gains were confined to a subset of the
+12 Tox21 assays. Although SR assays benefited more overall,
+the pronounced improvement in NR-Aromatase and the deterioration
+in SR-MMP under certain fusion strategies challenge a simple
+distinction between NR and SR assays. Direct receptor modulation and mitochondrial membrane
+depolarization may be less readily captured by transcriptional
+responses than downstream cellular stress responses. Moreover, improved
+ranking performance did not necessarily translate into better
+classification under shared thresholds. At matched screening
+depths, however, Late L2 increased active-pair recovery
+relative to the molecular reference. This indicates improved
+retrospective prioritization when measured profiles are
+available, not a change in intrinsic bioactivity or proof of
+prospective screening efficiency.
+
+\textbf{Biological context may influence transcriptomic complementarity.}
+The largest gain occurred for NR-Aromatase, the assay with
+the highest correspondence score to the MCF7 24-h profiling
+context (Table~\ref{tab:context-correspondence}). Both systems
+share an MCF7 cellular background and comparable exposure
+duration, providing a plausible setting in which estrogen-responsive
+transcription reflects aromatase-associated activity. The high
+ranking of \textit{CCND1} is consistent with this interpretation.
+Context correspondence alone did not explain all assay-level
+gains, however. Improvements in SR assays with limited cellular
+or temporal correspondence suggest that transcriptional responses
+may also capture stress-related signals shared across cellular
+systems. Thus, profiling in a biologically relevant context
+may improve the predictive contribution of transcriptomics,
+while some biological signals may transfer across contexts.
+
+\textbf{The magnitude of context-dependent changes varied by fusion strategy.}
+Early L1 showed the largest differences in assay-level gains between
+contexts, particularly for NR-Aromatase and NR-PPAR-$\gamma$.
+With only 400 matched training compounds, the early classifier estimated
+coefficients jointly for 900 molecular features and 978 gene measurements.
+Changes in the covariance between these feature sets can alter which
+features an L1 penalty retains, even when the molecular inputs are fixed.
+Cell- and time-dependent transcriptional responses could therefore change
+the contribution of both modalities to the ranking.
+
+Late fusion preserved the molecular ranking as a separate input and
+allowed the transcriptomic model to adjust compound priorities.
+With a molecular weight of 0.75, a change in the transcriptomic probability
+produces one quarter of that change in the combined score. The effect on
+AUPRC depends on which compounds change rank. This weighting may explain
+why Late L1 retained a positive average gain in both contexts despite
+small reversals in several assays. The smaller absolute differences
+describe stability in the magnitude of gains across these two conditions.
+They provide no direct measure of training stability or equal contributions
+from the two modalities. The strategies also differed in their molecular
+inputs, and the HepG2 sensitivity analysis changed cell line and exposure
+time together.
+
+\textbf{Assay-specific transcriptional features provide a
+potential biological basis for predictive complementarity.}
+The prominent contributions of \textit{TXNRD1} and \textit{HMOX1} to SR-ARE
+and \textit{CDKN1A} to SR-p53 are consistent with the underlying assay
+biology, although these associations do not establish causal
+mechanisms. Structurally similar compounds may exhibit substantially
+different bioactivities~\cite{stumpfe2019activitycliffs}, whereas
+structurally dissimilar compounds may elicit similar cellular
+responses. Perturbation transcriptomics may help capture such
+functional differences and similarities. However, cellular
+responses also depend on exposure concentration, duration,
+cellular context, and pathway activity
+~\cite{ankley2010aop,niepel2017celltype}, limiting generalization
+beyond the experimental conditions examined here.
+Furthermore, Tox21 bioactivity should not be equated with
+adverse toxicity, as cellular stress responses may reflect
+protective adaptation or therapeutically intended stress
+rather than persistent injury.
+
+\textbf{These findings inform multimodal learning and biological
+data generation for drug discovery and safety assessment.}
+Rather than indiscriminately integrating biological modalities,
+future studies should prioritize experimental readouts of
+biological processes inadequately captured by molecular structure.
+Systematic dose-time profiling, pathway-competent cellular
+systems, and orthogonal functional assays could establish
+the conditions under which transcriptomic complementarity
+is reproducible. Assay-adaptive fusion, probability calibration,
+and multitask learning may further improve the predictive
+utility of shared and assay-specific cellular responses.
+
+
+\textbf{Limitations.}
+The paired cohort includes only compounds with available LINCS
+profiles, and the primary test set comprises 302 compounds with
+sparse active labels in several assays. Missing labels and
+nonrandom compound selection may affect performance estimates.
+Connectivity-level matching can collapse stereoisomers with
+different activities; scaffold disjointness does not exclude
+similarity across scaffold groups. The fixed MCF7 exposure
+context (24~h, 9 to 11~$\mu$M), landmark-gene coverage,
+and residual technical variation limit extrapolation to other
+cells, doses and assay conditions. The context score is an
+exploratory ordinal annotation, with a heuristic time window,
+coarse mechanistic categories and only three assay--context pairs
+scoring at least 3. NR-Aromatase scored 4 for MCF7, and SR-ARE
+and SR-MMP each scored 3 for HepG2. The cellular, temporal and mechanistic
+components were not varied independently. Differences in
+prevalence, assay biology and baseline difficulty may confound
+the observed pattern. Consequently, these data cannot establish
+that matching context causally improves prediction; controlled
+comparisons across matched and mismatched contexts are needed.
+Stronger molecular baselines
+might reduce the incremental gain, and residual fusion used
+in-sample molecular training offsets. The primary test
+bootstrap describes sampling uncertainty with fixed models,
+not variability from retraining or split selection. OOF
+configuration selection used part of the same cohort, and
+screening depths and highlighted compounds were evaluated
+retrospectively; no independent or multiplicity-adjusted
+confirmation of these screening gains was undertaken.
+As comparable probability calibration was not established,
+raw score shifts and selection transitions do not establish
+changes in underlying activity probabilities. Finally, fusion
+requires measured compound-specific transcriptomes at
+prediction time; matched selection counts do not equate
+data-acquisition costs, and prospective utility or
+cost-effectiveness has not been established.
+
+\section{Conclusion}
+
+Measured transcriptomic profiles improved molecular predictions for
+a subset of Tox21 assays. Late fusion recovered more active pairs at
+matched screening depths, although classification at shared thresholds
+did not improve consistently. The matched comparison suggests that
+profiling conditions matter, but cell line and exposure duration varied
+together. Prospective studies should test whether the gain in active
+compound recovery justifies the cost of obtaining expression profiles.
+
+\clearpage
+\section*{Author contributions}
+
+\textbf{Kyungwhan An:} Conceptualization; Formal analysis; Visualization;
+Writing (original draft).
+\textbf{Ho Gym:} Funding acquisition; Conceptualization; Methodology; Writing (review \& editing).
+\textbf{Eunho Lee:} Conceptualization; Methodology; Writing (review \& editing).
+\textbf{Seong Gyu Choi:} Conceptualization; Methodology; Writing (review \& editing).
+\textbf{Sukyeon Ha:} Methodology; Visualization;
+Writing (original draft).
+\textbf{Suyeon Kim:} Supervision; Conceptualization; Methodology; Visualization;
+Writing (original draft).
+\textbf{Hwanjo Yu:} Supervision; Writing (review \& editing).
+All authors reviewed and approved the final manuscript.
+
+\section*{Author notes}
+
+\textbf{Competing interests.}
+Ho Gym is the founder of BASGENBIO Inc., Seoul, Republic of Korea, and holds
+equity interests in the company. Eunho Lee and Seong Gyu Choi are employees of BASGENBIO Inc. All other authors declare no competing interests.
+
+\textbf{Use of LLM-assisted tools.} Large language model (LLM)-based tools were used for language editing, manuscript refinement, and assistance with code writing. These tools did not replace author
+judgment in study design, statistical evaluation, or scientific interpretation. All LLM-assisted outputs were critically reviewed, verified, and revised by the authors, who take full responsibility for the accuracy, validity, interpretation, and integrity of the manuscript, analyses, and figures.
+
+\section*{Funding}
+
+This work was supported by the INNOPOLIS Foundation through the 2025 INNOPOLIS R\&D Support Program (AI Global BigTech Fostering Project), funded by the Ministry of Science and ICT, Republic of Korea [grant number RS-2025-25449754].
+
+\section*{Data availability}
+
+Chemical structures and assay activity labels are available from the
+\href{https://tripod.nih.gov/tox21/challenge/index.jsp}{Tox21 Data Challenge}.
+The \href{https://pubchem.ncbi.nlm.nih.gov/bioassay/651632#section=Protocol}{PubChem BioAssay protocol for AID 651632}
+documents the exposure duration for SR-ATAD5.
+LINCS L1000 Level~3 expression profiles and associated perturbation,
+cell line, dose and exposure metadata are available from the NCBI Gene
+Expression Omnibus under accessions
+\href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742}{GSE92742}
+(Phase~I) and
+\href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70138}{GSE70138}
+(Phase~II). The Hallmark gene sets are available from the
+\href{https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp}{Molecular Signatures Database}.
+
+The accompanying Source Data archive contains compound-level scaffold
+assignments, the primary and matched cohort definitions, LINCS profile
+identifiers, and predictions for the primary split and five-fold evaluation.
+It also includes the data underlying the figures and tables, including
+paired PC scores, batch identifiers and component-wise adjusted $R^2$
+values for Fig.~\ref{fig:batch-diagnostic}, molecular model rankings, scores by ensemble and feature set size,
+and transcriptome-only validation scores in Fig.~\ref{fig:unimodal-validation}.
+
+\section*{Code availability}
+
+The accompanying BioTox analysis package includes the model selection
+records, configuration files and scripts for reproducing the primary
+comparison from saved predictions. It also provides code for refitting
+the transcriptomic and fusion models and regenerating the figures and
+tables. The analysis starts from expression profiles centered against
+matched vehicle controls.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\clearpage
+\section*{Supplementary Information}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+
+\begin{figure}[H]
+\centering
+\captionsetup{font=small}
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{../figures/Figure_S01/Figure_S01.pdf}
+\caption{\textbf{Batch effects in LINCS MCF7 profiles before and after ComBat.}
+\textbf{(A,B)} The same 7,543 profiles before and after correction on the original PC1 and PC2 axes. Colors identify the three largest batches. Gray denotes the remaining 91 batches. Diamonds mark the centroids of the three named batches. The inset in B magnifies these centroids on the same PC axes. Median distances to the overall profile mean include all 94 batches.
+\textbf{(C)} Adjusted $R^2$ for the association between batch and each original principal component. The label marks the maximum before correction.
+\textbf{(D)} Mean PC5 scores for 94 batches ordered by their mean score before correction.}
+\label{fig:batch-diagnostic}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\includegraphics[
+    width=\linewidth,
+    height=0.75\textheight,
+    keepaspectratio
+]{../figures/Figure_S02/Figure_S02.pdf}
+\caption{\textbf{Unimodal validation performance.} \textbf{(A)} Individual molecular models. \textbf{(B)} Molecular ensembles and feature concatenations. Bold type and outlines mark validation selections. \textbf{(C)} Transcriptome-only models and hatched shuffled controls. Scores are macro-AUPRC across 12 assays for 302 compounds.}
+\label{fig:unimodal-validation}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\includegraphics[
+    width=\linewidth,
+    height=0.75\textheight,
+    keepaspectratio
+]{../figures/Figure_S03/Figure_S03.pdf}
+\caption{\textbf{Fusion model selection across LINCS contexts.} \textbf{(A)} Primary MCF7 cohort ($n=302$). \textbf{(B)} Matched MCF7 reference. \textbf{(C)} HepG2 sensitivity analysis on the same 146 validation compounds. Dotted lines mark the Top-5 molecular ensemble. Hatching marks the fusion model with the highest validation macro-AUPRC in each cohort.}
+\label{fig:fusion-validation}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{../figures/Figure_S04/Figure_S04.pdf}
+\caption{\textbf{Fusion performance on 148 matched test compounds.} \textbf{(A,B)} NR and SR macro-AUPRC and differences from the Top-5 ensemble (dotted line). \textbf{(C,D)} Assay-specific differences for the validation winner within each strategy. Bold labels denote opposite signs of the early fusion differences across contexts. The molecular reference uses no LINCS profiles. M denotes MCF7 at 24~h and H denotes the HepG2 sensitivity analysis at 6~h.}
+\label{fig:matched-lincs}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+\centering
+\captionsetup{font=small}
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{../figures/Figure_S05/Figure_S05.pdf}
+\caption{\textbf{Early enrichment across screening depths.} \textbf{(A--D)} Active pairs recovered, macro precision, macro recall and enrichment factor (EF). The dashed line marks random selection. \textbf{(E--G)} Selection transitions at 5\%, 10\% and 20\% depth. \textbf{(H--J)} Late $\times$ L2 minus the Top-5 ensemble for active pairs recovered, precision and recall. Horizontal segments extend from zero. Precision and recall differences are in percentage points.}
+\label{fig:screening-depth-sensitivity}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{../figures/Figure_S06/Figure_S06.pdf}
+\caption{\textbf{Gene contributions in the remaining eight assays.} \textbf{(A--F)} AR, AR-LBD, AhR, ER, ER-LBD and PPAR-$\gamma$, respectively. \textbf{(G,H)} HSE and MMP. Bars show the eight largest mean absolute contributions to the transcriptomic logit of Late $\times$ L2 on a common scale from 0 to 0.020 across panels A--H.}
+\label{fig:remaining-genes}
+\end{figure}
+\clearpage
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+
+\begin{landscape}
+
+\input{../tables/Table_S01/script/Table_S01}
+\end{landscape}
+\input{../tables/Table_S02/script/Table_S02}
+\input{../tables/Table_S03/script/Table_S03}
+\input{../tables/Table_S04/script/Table_S04}
+\input{../tables/Table_S05/script/Table_S05}
+\input{../tables/Table_S06/script/Table_S06}
+\input{../tables/Table_S07/script/Table_S07}
+\input{../tables/Table_S08/script/Table_S08}
+\input{../tables/Table_S09/script/Table_S09}
+
+\end{document}

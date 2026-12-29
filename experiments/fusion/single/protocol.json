@@ -1,0 +1,104 @@
+{
+  "bio_n": 1510,
+  "split_sizes": [
+    906,
+    302,
+    302
+  ],
+  "main_early_views": [
+    "GraphMVP_finetuned",
+    "GCN",
+    "GIN"
+  ],
+  "main_ensemble_views": [
+    "GraphMVP_finetuned",
+    "GCN",
+    "GIN",
+    "ECFP4",
+    "ChemBERTa_finetuned"
+  ],
+  "full_views": [
+    "GraphMVP_finetuned",
+    "GCN",
+    "GIN",
+    "ECFP4",
+    "ChemBERTa_finetuned",
+    "GraphSAGE",
+    "GAT",
+    "Chemprop"
+  ],
+  "chemical_feature_dimensions": {
+    "Main": 900,
+    "Full": 4616
+  },
+  "primary_common_reference": "Ensemble_top5",
+  "families": [
+    "L1",
+    "L2",
+    "MLP"
+  ],
+  "C_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "widths": [
+    32,
+    64
+  ],
+  "model_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "MLP": {
+    "lr": 0.001,
+    "dropout": 0.5,
+    "weight_decay": 0.01,
+    "max_epochs": 200,
+    "patience": 40,
+    "earliest_stop": 50,
+    "epoch_zero_eligible": true,
+    "selection": "per-seed validation AP checkpoint, then probability ensemble"
+  },
+  "late_chem_weights": [
+    1.0,
+    0.75,
+    0.5,
+    0.25,
+    0.0
+  ],
+  "selection": "12-task validation macro AP only",
+  "null": "one seed-1 intact row permutation within each split; refit with measured config, epochs and late weight",
+  "inferential_scope": "paired test scaffold bootstrap; conditional and exploratory, no empirical permutation P-value",
+  "prior_test_exposure": true,
+  "no_cross_fitting": true,
+  "in_sample_chemical_offsets": true,
+  "CPU_threads": 2,
+  "input_sha256": {
+    "publication/fixed_chem_gene978_complementarity/fit_data.npz": "b1a068c14fa324aed9e174dced641be448a0bc3d87aa4da03e28d89c02553c77",
+    "publication/fixed_chem_gene978_complementarity/rows.csv": "d3bcf232168b664fd372bd9fc6dc4f7ee6780bd709bf781d331c8bd8b7fa7f2f",
+    "publication/unweighted_gene978_final/molecular_capacity/primary/selection.json": "30c4628620e42c115f19cb49adeb75e37454cd1a23a932fd9f880f5f975b4c94",
+    "publication/unweighted_gene978_final/molecular_capacity/primary/view_ranking.json": "1c289d73659e244fcd4e72a9fd7dca1c508214547e33171ee0db13efbe109784",
+    "publication/unweighted_gene978_final/molecular_capacity/primary/predictions.npz": "5d136f8658d053750de6ccfd70887ba5b9b0e3b9f68879247c579bb8ded18b38",
+    "biotox_complementarity_mcf7_24h_single/structural_capacity_v1/source/run.py": "6fe3e4bc230429a641bdbb92ed8cc80368bb550cebcba5088439c40e382d915a",
+    "publication/fixed_chem_gene978_complementarity/source/run.py": "c87a4199fff0d0db6f2a68e77cc76ef15f8d3204514e6694aa305bb4a39cfb67",
+    "publication/unweighted_gene978_final/molecular_capacity/fusion_seed1_complementarity/source/run_repro.py": "f67b582bec417aefc85263ecace57de15fe5958484f2a0ef6a86d11d58e5b61e",
+    "publication/chemical_k_sweep_clean/source/run.py": "2b4537c28582f1891d40a5f325d7a52add59163deea9748a39ec737ea7e9d246",
+    "publication/fit_combat_chem_train_fusion.py": "b9c47c2cce01d34227fba7a0b83eef086b3ec6f777d42aa4adb2c7d218afcaea",
+    "publication/unweighted_gene978_final/molecular_capacity/GraphMVP_finetuned.npz": "ad197b81467c62f6f09fe58c163a1e8614a905f4cedde697a8ee41b427e3b48a",
+    "biotox_unweighted/cuda_20261214_005047_FWtJz0/GCN/features.npz": "2a08e4691ed71488cc97e11ddf09cc21ae04f220784dc013fb52ef033e37074d",
+    "biotox_unweighted/cuda_20261214_005047_FWtJz0/GIN/features.npz": "137c30c0c4b1f8cfb3d017aa62376e0293ff80bdeeac2662655d61cf95899fb4",
+    "biotox_unweighted/cuda_20261214_005047_FWtJz0/ECFP4/features.npz": "8d6688493417d89772680562cf027652c804a2bf6b62d978b756cdbd4b182b53",
+    "publication/unweighted_gene978_final/molecular_capacity/ChemBERTa_finetuned.npz": "a30b2b4d0d44b2031d415249e47bd1e2795dd2ad8b9b45abbc994e2cc4868217",
+    "biotox_unweighted/cuda_20261214_005047_FWtJz0/GraphSAGE/features.npz": "b9d8641c29b590363cf7f9415ae594b024f04dac87da67f5ae07f46d8d5b44f5",
+    "biotox_unweighted/cuda_20261214_005047_FWtJz0/GAT/features.npz": "c9a6eea41291196b128e99001f485bb720dcb10d733482d855779d5ba359078d",
+    "publication/unweighted_gene978_final/molecular_capacity/Chemprop_bio.npz": "20ac48d8532fae322543c2e7c19dca3b6a03e5f4be824c4eb43e7d03a33d1994",
+    "publication/unweighted_gene978_final/molecular_capacity/primary/concat_top3.joblib": "982ce10e4c7e822d36d4a03bccfec2ecf9684da58a066aa6f98f80a6618adf78",
+    "publication/unweighted_gene978_final/molecular_capacity/primary/concat_top8.joblib": "2134b13191aeac0ffe9ff0d522a91a016978b6ce5900b498ba631351f0ee61b0"
+  }
+}

@@ -1,0 +1,48 @@
+\def\BioToxSettingsRows{%
+\textbf{Shared} & Linear classifier & Logistic regression per assay \\
+ & Penalty & L1 or L2 \\
+ & Candidate $C$ & $\{10^{-4},10^{-3},10^{-2},10^{-1},1\}$ \\
+\cmidrule(l){2-3}
+ & MLP hidden layers & One fully connected layer \\
+ & Candidate MLP widths & $\{32,64\}$ \\
+ & Activation & ReLU \\
+ & Dropout & 0.5 \\
+ & Loss (MLP) & Masked binary cross-entropy \\
+ & Optimizer (MLP) & AdamW \\
+ & Learning rate & $10^{-3}$ \\
+ & Aggregation (MLP) & Mean probability over five seeds \\
+\midrule
+\textbf{Gene978} & Input & Batch-adjusted landmark profiles \\
+ & Features & 978 standardized gene values \\
+ & Selected L1 $C$ & 0.1 \\
+ & Selected L2 $C$ & 0.001 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 64 \\
+\midrule
+\textbf{PCA123} & Input & Gene978 \\
+ & Features & First 123 principal components \\
+ & Selected L1 $C$ & 1 \\
+ & Selected L2 $C$ & 0.01 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 32 \\
+\midrule
+\textbf{AE123} & Input & 978 standardized landmark genes \\
+ & Layer dimensions & $978\to256\to123\to256\to978$ \\
+ & Hidden activation & ReLU at both 256-unit layers \\
+ & Loss & Mean squared reconstruction error \\
+ & Optimizer & Adam \\
+ & Learning rate & $10^{-3}$ \\
+ & Selected epoch & 125 \\
+ & Selected L1 $C$ & 0.1 \\
+ & Selected L2 $C$ & 0.01 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 64 \\
+\midrule
+\textbf{ssGSEA} & Input & Gene ranks before standardization \\
+ & Gene set collection & Hallmark \\
+ & Output dimension & 50 \\
+ & Selected L1 $C$ & 0.1 \\
+ & Selected L2 $C$ & 0.01 \\
+\cmidrule(l){2-3}
+ & Selected MLP width & 64 \\
+}

@@ -1,1 +1,9 @@
 data/lincs/lincs_merge_chemical_filter_select_align_aggregate.h5ad.tar.gz.part_* filter=lfs diff=lfs merge=lfs -text
+/models/pretrained/ChemBERTa-100M-MLM/model.safetensors filter=lfs diff=lfs merge=lfs -text
+/models/tox21_oof_trained/fold_0/ChemBERTa_best.pt filter=lfs diff=lfs merge=lfs -text
+/models/tox21_oof_trained/fold_1/ChemBERTa_best.pt filter=lfs diff=lfs merge=lfs -text
+/models/tox21_oof_trained/fold_2/ChemBERTa_best.pt filter=lfs diff=lfs merge=lfs -text
+/models/tox21_oof_trained/fold_3/ChemBERTa_best.pt filter=lfs diff=lfs merge=lfs -text
+/models/tox21_oof_trained/fold_4/ChemBERTa_best.pt filter=lfs diff=lfs merge=lfs -text
+/models/tox21_trained/ChemBERTa/best.pt filter=lfs diff=lfs merge=lfs -text
+/work/BioTox-CPU.zip filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,45 @@
+\def\BioToxSettingsRows{%
+\textbf{ECFP4} & Input & Morgan fingerprint \\
+ & Fingerprint length & 2,048 bits \\
+ & Radius & 2 \\
+ & Chirality & Excluded \\
+ & Classifier & Logistic regression per assay \\
+ & Penalty & L2 \\
+ & Candidate $C$ & $\{0.001,0.01,0.1,1,10,100\}$ \\
+ & Selected $C$ & 0.1 \\
+ & Solver & LIBLINEAR \\
+ & Tolerance & $10^{-6}$ \\
+ & Maximum iterations & 5,000 \\
+ & Random seed & 1 \\
+\midrule
+\textbf{Graph networks} & Input & Atom and bond features \\
+ & Architectures & GCN, GAT, GIN, GraphSAGE \\
+ & Initialization & Random \\
+ & Message-passing layers & 5 \\
+ & Hidden dimension & 300 \\
+ & Readout & Mean pooling \\
+ & Residual connections & None \\
+ & Dropout & 0.5 \\
+ & Optimizer & AdamW \\
+ & Learning rate & $10^{-3}$ \\
+ & Weight decay & 0.01 \\
+ & Batch size & 32 \\
+ & Maximum epochs & 200 \\
+ & Patience & 30 epochs \\
+ & Random seed & 1 \\
+\midrule
+\textbf{Chemprop} & Input & Molecular graph \\
+ & Architecture & Directed message passing \\
+ & Message-passing steps & 5 \\
+ & Hidden dimension & 300 \\
+ & Prediction layers & 2 \\
+ & Dropout & 0.5 \\
+ & Optimizer & Adam \\
+ & Initial learning rate & $10^{-4}$ \\
+ & Peak learning rate & $10^{-3}$ \\
+ & Final learning rate & $10^{-4}$ \\
+ & Warmup & 2 epochs \\
+ & Batch size & 50 \\
+ & Training epochs & 30 \\
+ & Checkpoint metric & Validation \texttt{prc-auc} \\
+}

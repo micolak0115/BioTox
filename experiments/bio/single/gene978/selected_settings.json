@@ -1,0 +1,35 @@
+{
+  "Bio_L1": {
+    "config": {
+      "family": "LASSO",
+      "C": 0.1
+    },
+    "validation_AP": 0.27083548122580897,
+    "epochs": null,
+    "shuffle_fit_seconds": 0.4178130468353629
+  },
+  "Bio_L2": {
+    "config": {
+      "family": "Ridge",
+      "C": 0.001
+    },
+    "validation_AP": 0.318560115607214,
+    "epochs": null,
+    "shuffle_fit_seconds": 1.4030404845252633
+  },
+  "Bio_MLP": {
+    "config": {
+      "family": "MLP",
+      "width": 64
+    },
+    "validation_AP": 0.27853201222900065,
+    "epochs": [
+      65,
+      150,
+      100,
+      90,
+      90
+    ],
+    "shuffle_fit_seconds": 2.7961331456899643
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "seed": 1,
+  "note": "Seed-1 checkpoints used for fine-tuned GraphMVP, fine-tuned ChemBERTa, and Chemprop. Other molecular views retain their existing predictions. Top-k is selected from validation macro AUPRC; concat heads refit and selected on validation.",
+  "checkpoints": {
+    "GraphMVP_finetuned_checkpoint": {
+      "path": "models/tox21_trained/GraphMVP/best.pt",
+      "sha256": "7bd7c66e8236f66a401a1cde13660c75db6c1ff55025fff8dd9f1e81ffb61bec"
+    },
+    "ChemBERTa_finetuned_checkpoint": {
+      "path": "models/tox21_trained/ChemBERTa/best.pt",
+      "sha256": "edbaea7bde58ccb6ea417a1dba15bf88a136653860b595b9602b32f82f0703ce"
+    },
+    "Chemprop_checkpoint": {
+      "path": "models/tox21_trained/Chemprop/fold_0/model_0/model.pt",
+      "sha256": "7a705dfd6c70ce327ae015bcdb815649845093581c308cc16d4b805052e3a327"
+    }
+  },
+  "results": [
+    {
+      "model": "GraphMVP_finetuned",
+      "members": "GraphMVP_finetuned",
+      "validation_macro_auprc": 0.4832093330233107,
+      "test_NR_macro_auprc": 0.5621194903325605,
+      "test_SR_macro_auprc": 0.3477121186430525,
+      "test_all12_macro_auprc": 0.4727830854619321
+    },
+    {
+      "model": "ChemBERTa_finetuned",
+      "members": "ChemBERTa_finetuned",
+      "validation_macro_auprc": 0.4680093888390617,
+      "test_NR_macro_auprc": 0.517003584158024,
+      "test_SR_macro_auprc": 0.3408790084457073,
+      "test_all12_macro_auprc": 0.443618344277892
+    },
+    {
+      "model": "Chemprop",
+      "members": "Chemprop",
+      "validation_macro_auprc": 0.3884417922910342,
+      "test_NR_macro_auprc": 0.4640776838175363,
+      "test_SR_macro_auprc": 0.2916247287530217,
+      "test_all12_macro_auprc": 0.3922222858739885
+    },
+    {
+      "model": "Ensemble_top5",
+      "members": "GraphMVP_finetuned;GCN;GIN;ECFP4;ChemBERTa_finetuned",
+      "validation_macro_auprc": 0.5459756291604926,
+      "test_NR_macro_auprc": 0.5960549659289176,
+      "test_SR_macro_auprc": 0.3896104382944542,
+      "test_all12_macro_auprc": 0.5100364127478911
+    },
+    {
+      "model": "Ensemble_top8",
+      "members": "GraphMVP_finetuned;GCN;GIN;ECFP4;ChemBERTa_finetuned;GraphSAGE;GAT;Chemprop",
+      "validation_macro_auprc": 0.5412453578659434,
+      "test_NR_macro_auprc": 0.5881291214990529,
+      "test_SR_macro_auprc": 0.3755034634042991,
+      "test_all12_macro_auprc": 0.4995350972929056
+    },
+    {
+      "model": "Multiview_top3",
+      "members": "GraphMVP_finetuned;GCN;GIN",
+      "validation_macro_auprc": 0.511241324850394,
+      "test_NR_macro_auprc": 0.5443327390791984,
+      "test_SR_macro_auprc": 0.3431620292331312,
+      "test_all12_macro_auprc": 0.4605116099766704
+    },
+    {
+      "model": "Multiview_top8",
+      "members": "GraphMVP_finetuned;GCN;GIN;ECFP4;ChemBERTa_finetuned;GraphSAGE;GAT;Chemprop",
+      "validation_macro_auprc": 0.4873005443991129,
+      "test_NR_macro_auprc": 0.5406470793262347,
+      "test_SR_macro_auprc": 0.3889626270899195,
+      "test_all12_macro_auprc": 0.47744522422777
+    }
+  ]
+}

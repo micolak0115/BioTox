@@ -1,0 +1,37 @@
+% ============================================================
+% S4
+% ============================================================
+\begin{landscape}
+\begin{table}[p]
+\centering
+\captionsetup{width=\linewidth,font=small}
+\caption{\textbf{Matched cohorts across LINCS contexts.} Counts apply to both MCF7 at 24~h and HepG2 at 6~h at 9--11~$\mu$M. Labeled compounds comprise active and inactive compounds. Missing counts refer to unavailable labels.}
+\label{tab:counts4}
+\fontsize{9.4}{11}\selectfont
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.55}
+\setlength{\arrayrulewidth}{0.6pt}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{6pt}}l|*{4}{>{\centering\arraybackslash}X}|*{4}{>{\centering\arraybackslash}X}|*{4}{>{\centering\arraybackslash}X}|*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multirow[c]{2}{*}{\textbf{Assay}} & \multicolumn{4}{c|}{\textbf{Pool} ($n=694$)} & \multicolumn{4}{c|}{\textbf{Training} ($n=400$)} & \multicolumn{4}{c|}{\textbf{Validation} ($n=146$)} & \multicolumn{4}{c}{\textbf{Test} ($n=148$)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}\cmidrule(lr){15-18}
+ & & Labeled & Active & Inactive & Missing & Labeled & Active & Inactive & Missing & Labeled & Active & Inactive & Missing & Labeled & Active & Inactive & Missing \\
+\midrule
+\multirow{7}{*}{\rotatebox[origin=c]{90}{\bfseries Nuclear receptor}} & AR & 667 & 46 & 621 & 27 & 387 & 23 & 364 & 13 & 139 & 8 & 131 & 7 & 141 & 15 & 126 & 7 \\
+ & AR-LBD & 598 & 37 & 561 & 96 & 349 & 18 & 331 & 51 & 127 & 8 & 119 & 19 & 122 & 11 & 111 & 26 \\
+ & AhR & 584 & 65 & 519 & 110 & 333 & 40 & 293 & 67 & 125 & 12 & 113 & 21 & 126 & 13 & 113 & 22 \\
+ & Aromatase & 512 & 47 & 465 & 182 & 293 & 19 & 274 & 107 & 108 & 16 & 92 & 38 & 111 & 12 & 99 & 37 \\
+ & ER & 540 & 92 & 448 & 154 & 319 & 56 & 263 & 81 & 112 & 15 & 97 & 34 & 109 & 21 & 88 & 39 \\
+ & ER-LBD & 619 & 39 & 580 & 75 & 353 & 19 & 334 & 47 & 131 & 8 & 123 & 15 & 135 & 12 & 123 & 13 \\
+ & PPAR-$\gamma$ & 551 & 19 & 532 & 143 & 324 & 12 & 312 & 76 & 112 & 4 & 108 & 34 & 115 & 3 & 112 & 33 \\
+\midrule
+\multirow{5}{*}{\rotatebox[origin=c]{90}{\bfseries Stress response}} & ARE & 451 & 98 & 353 & 243 & 268 & 55 & 213 & 132 & 94 & 24 & 70 & 52 & 89 & 19 & 70 & 59 \\
+ & ATAD5 & 618 & 32 & 586 & 76 & 364 & 24 & 340 & 36 & 123 & 4 & 119 & 23 & 131 & 4 & 127 & 17 \\
+ & HSE & 547 & 30 & 517 & 147 & 324 & 19 & 305 & 76 & 115 & 7 & 108 & 31 & 108 & 4 & 104 & 40 \\
+ & MMP & 494 & 101 & 393 & 200 & 289 & 56 & 233 & 111 & 98 & 20 & 78 & 48 & 107 & 25 & 82 & 41 \\
+ & p53 & 603 & 64 & 539 & 91 & 355 & 39 & 316 & 45 & 124 & 14 & 110 & 22 & 124 & 11 & 113 & 24 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+\clearpage
