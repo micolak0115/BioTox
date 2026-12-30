@@ -2,10 +2,6 @@
 import os
 from pathlib import Path
 
-import matplotlib as mpl
-mpl.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
@@ -31,6 +27,11 @@ def load_data():
 
 
 def draw():
+    import matplotlib as mpl
+    mpl.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
     scores, effects = load_data()
     ink, blue, orange, grey = "#172E44", "#00689B", "#C34D0A", "#ABB7C4"
     mpl.rcParams.update({"font.size": 9.5, "pdf.fonttype": 42, "text.color": ink,
